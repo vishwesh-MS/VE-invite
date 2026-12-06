@@ -876,8 +876,34 @@ html[lang="ta"] .cover-names__weds {
 }
 
 .couple-full-heading__mark {
-  color: var(--color-saffron);
-  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold-muted);
+  margin-block: 0.2rem;
+}
+
+.monogram-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+}
+
+.bond-mark {
+  display: inline-block;
+  width: 1.55em;
+  height: auto;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.bond-mark--monogram {
+  width: 1.45em;
+}
+
+.bond-mark--couple {
+  width: 2.35rem;
 }
 
 /* ==========================================================================

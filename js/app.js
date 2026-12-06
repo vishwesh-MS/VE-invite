@@ -166,6 +166,50 @@
     if (el) el.textContent = value;
   }
 
+  function createBondSvg(extraClass) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 38 20");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("class", "bond-mark" + (extraClass ? " " + extraClass : ""));
+
+    const loop = document.createElementNS(svgNS, "path");
+    loop.setAttribute(
+      "d",
+      "M19 10.5 C15 4, 4.5 4, 4.5 10.5 C4.5 17, 15 17, 19 10.5 C23 4, 33.5 4, 33.5 10.5 C33.5 17, 23 17, 19 10.5 Z"
+    );
+    loop.setAttribute("fill", "none");
+    loop.setAttribute("stroke", "currentColor");
+    loop.setAttribute("stroke-width", "1.65");
+    loop.setAttribute("stroke-linecap", "round");
+    loop.setAttribute("stroke-linejoin", "round");
+
+    const heart = document.createElementNS(svgNS, "path");
+    heart.setAttribute(
+      "d",
+      "M19 7.8 C19.9 6.3, 22.1 6.6, 22.1 8.3 C22.1 9.8, 19 11.7, 19 11.7 C19 11.7, 15.9 9.8, 15.9 8.3 C15.9 6.6, 18.1 6.3, 19 7.8 Z"
+    );
+    heart.setAttribute("fill", "var(--color-saffron)");
+
+    svg.appendChild(loop);
+    svg.appendChild(heart);
+    return svg;
+  }
+
+  function renderMonogram(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = "";
+    const left = document.createElement("span");
+    left.textContent = CFG.couple.monogramLeft || "";
+    const right = document.createElement("span");
+    right.textContent = CFG.couple.monogramRight || "";
+    el.classList.add("monogram-inline");
+    el.appendChild(left);
+    el.appendChild(createBondSvg("bond-mark--monogram"));
+    el.appendChild(right);
+  }
+
   /* ------------------------------------------------------------------------
    * Theme Tokens -> CSS Custom Properties & Meta Tags
    * ---------------------------------------------------------------------- */
@@ -273,7 +317,7 @@
 
     if (state.page === "cover") {
       // Loader
-      setText("loaderMonogram", CFG.couple.monogram);
+      renderMonogram("loaderMonogram");
       setText("loaderText", copy.loaderText);
       setText("skipLoaderBtn", copy.skipLoader);
 
@@ -285,7 +329,15 @@
       setText("coverGreeting", greetingText);
       setText("coverInviteLine", formatTemplate(copy.coverInviteLine, coupleVars));
       setText("coverGroom", pickCouple("groomFirst"));
-      setText("coverWeds", copy.wedsWord);
+      const wedsEl = document.getElementById("coverWeds");
+      if (wedsEl) {
+        if (state.lang === "ta") {
+          wedsEl.innerHTML = "";
+          wedsEl.appendChild(createBondSvg("bond-mark--couple"));
+        } else {
+          wedsEl.textContent = copy.wedsWord;
+        }
+      }
       setText("coverBride", pickCouple("brideFirst"));
       setText("coverMeta", pick(CFG.event.dateDisplay) + "  •  " + pick(CFG.venue.cityShort));
       setText("openInviteLabel", copy.openInviteBtn);
@@ -301,7 +353,11 @@
       setText("brideParentsRole", formatTemplate(copy.parentsBrideRole, { name: pickCouple("brideFirst") }));
       setText("inviteSentence", formatTemplate(copy.inviteSentence, coupleVars));
       setText("groomFull", pickCouple("groomFull"));
-      setText("coupleMark", CFG.couple.monogramMark || "&");
+      const markEl = document.getElementById("coupleMark");
+      if (markEl) {
+        markEl.innerHTML = "";
+        markEl.appendChild(createBondSvg("bond-mark--couple"));
+      }
       setText("brideFull", pickCouple("brideFull"));
 
       // Verse block
@@ -318,7 +374,7 @@
       setText("verseQuote", copy.verseQuote);
 
       // Story section
-      setText("storyMonogram", CFG.couple.monogram);
+      renderMonogram("storyMonogram");
       setText("storyEyebrow", copy.storyEyebrow);
       setText("storyTitle", copy.storyTitle);
       const storyParasEl = document.getElementById("storyParagraphs");
@@ -404,7 +460,7 @@
       if (actionsDirBtn) actionsDirBtn.href = directionsUrl;
 
       // Footer
-      setText("footerMonogramText", CFG.couple.monogram);
+      renderMonogram("footerMonogramText");
       setText("footerEasterHint", copy.footerEasterHint);
       setText("footerHashtag", CFG.couple.hashtag);
       setText("complimentsHeading", copy.complimentsHeading);
