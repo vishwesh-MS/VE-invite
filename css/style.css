@@ -820,6 +820,12 @@ html[lang="ta"] .cover-names__weds {
   border-radius: var(--radius-md);
   border: 1px solid rgba(143, 109, 38, 0.28);
   background: rgba(243, 232, 211, 0.55);
+  transition: transform 0.55s var(--ease-ceremony), border-color 0.35s ease;
+}
+
+.parents-grid.is-card-hovered {
+  transition: transform 0.14s ease-out, border-color 0.35s ease;
+  border-color: rgba(201, 162, 77, 0.7);
 }
 
 @media (min-width: 680px) {
@@ -979,6 +985,12 @@ html[lang="ta"] .cover-names__weds {
   border-radius: var(--radius-md);
   border: 1px solid rgba(231, 202, 126, 0.36);
   background: linear-gradient(180deg, rgba(100, 23, 41, 0.55), rgba(45, 7, 16, 0.75));
+  transition: transform 0.55s var(--ease-ceremony), border-color 0.35s ease;
+}
+
+.countdown-cell.is-card-hovered {
+  transition: transform 0.14s ease-out, border-color 0.35s ease;
+  border-color: rgba(231, 202, 126, 0.72);
 }
 
 .countdown-value {
@@ -1061,11 +1073,50 @@ html[lang="ta"] .cover-names__weds {
   gap: 1rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 760px) {
   .details-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
   }
+}
+
+.detail-card,
+.timeline-card,
+.countdown-cell,
+.parents-grid {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+  --ix: 0px;
+  --iy: 0px;
+  will-change: transform;
+}
+
+.detail-card::after,
+.timeline-card::after,
+.countdown-cell::after,
+.parents-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(231, 202, 126, 0.2),
+    rgba(217, 107, 39, 0.06) 45%,
+    transparent 75%
+  );
+}
+
+.detail-card.is-card-hovered::after,
+.timeline-card.is-card-hovered::after,
+.countdown-cell.is-card-hovered::after,
+.parents-grid.is-card-hovered::after {
+  opacity: 1;
 }
 
 .detail-card {
@@ -1074,12 +1125,13 @@ html[lang="ta"] .cover-names__weds {
   border: 1px solid rgba(143, 109, 38, 0.3);
   background: #FFFFFF;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.3s var(--ease-ceremony), box-shadow 0.3s ease;
+  transition: transform 0.55s var(--ease-ceremony), box-shadow 0.45s ease, border-color 0.35s ease;
 }
 
-.detail-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(45, 7, 16, 0.16);
+.detail-card.is-card-hovered {
+  transition: transform 0.14s ease-out, box-shadow 0.35s ease, border-color 0.35s ease;
+  border-color: rgba(201, 162, 77, 0.72);
+  box-shadow: 0 16px 36px rgba(45, 7, 16, 0.14);
 }
 
 .detail-card__icon {
@@ -1091,6 +1143,12 @@ html[lang="ta"] .cover-names__weds {
   border-radius: 50%;
   background: var(--color-ivory-soft);
   color: var(--color-maroon);
+  transform: translate3d(var(--ix), var(--iy), 0);
+  transition: transform 0.3s var(--ease-ceremony), background-color 0.3s ease;
+}
+
+.detail-card.is-card-hovered .detail-card__icon {
+  background: rgba(201, 162, 77, 0.22);
 }
 
 .detail-card__icon svg {
@@ -1182,6 +1240,18 @@ html[lang="ta"] .cover-names__weds {
   border-radius: var(--radius-md);
   border: 1px solid rgba(231, 202, 126, 0.28);
   background: rgba(45, 7, 16, 0.46);
+  transition: transform 0.55s var(--ease-ceremony), border-color 0.35s ease;
+}
+
+.timeline-card.is-card-hovered {
+  transition: transform 0.14s ease-out, border-color 0.35s ease;
+  border-color: rgba(231, 202, 126, 0.68);
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--color-saffron);
+  box-shadow: 0 0 0 6px rgba(231, 202, 126, 0.22);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .timeline-time {

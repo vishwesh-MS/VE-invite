@@ -97,10 +97,6 @@ window.INVITE = {
       en: "$START_TIME – $END_TIME ($TIMEZONE)",
       ta: "$START_TIME – $END_TIME ($TIMEZONE)",
     },
-    dressCode: {
-      en: "$DRESS_CODE",
-      ta: "$DRESS_CODE",
-    },
   },
 
   // Set enabled: true when Ceremony details are provided.
@@ -251,7 +247,6 @@ window.INVITE = {
       detailsDateLabel: "Date",
       detailsTimeLabel: "Time",
       detailsVenueLabel: "Venue",
-      detailsDressLabel: "Dress Code",
       directionsBtn: "Get Directions",
       timelineEyebrow: "Flow Of The Evening",
       timelineTitle: "Evening Schedule",
@@ -332,7 +327,6 @@ window.INVITE = {
       detailsDateLabel: "நாள்",
       detailsTimeLabel: "நேரம்",
       detailsVenueLabel: "இடம்",
-      detailsDressLabel: "உடை",
       directionsBtn: "வழித்தடம் காண்க",
       timelineEyebrow: "மாலை நிகழ்வுகள்",
       timelineTitle: "நிகழ்ச்சி நிரல்",
@@ -372,7 +366,6 @@ window.INVITE = {
     "event.timezone ($TIMEZONE)",
     "event.dateDisplay ($EVENT_DATE)",
     "event.timeDisplay ($START_TIME - $END_TIME)",
-    "event.dressCode ($DRESS_CODE)",
     "ceremony",
     "venue.name ($VENUE_NAME)",
     "venue.addressLine1 ($VENUE_ADDRESS)",

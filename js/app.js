@@ -352,8 +352,6 @@
       setText("detailTimeValue", pick(CFG.event.timeDisplay));
       setText("detailVenueLabel", copy.detailsVenueLabel);
       setText("detailVenueValue", pick(CFG.venue.name) + ", " + pick(CFG.venue.cityShort));
-      setText("detailDressLabel", copy.detailsDressLabel);
-      setText("detailDressValue", pick(CFG.event.dressCode));
 
       const directionsUrl = buildDirectionsUrl();
       const detailsDirBtn = document.getElementById("detailsDirectionsBtn");

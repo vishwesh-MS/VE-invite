@@ -554,6 +554,10 @@
       }
     }
 
+    if (!touchQuery.matches && !prefersReduced) {
+      initCardInteractions();
+    }
+
     document.addEventListener("pointerdown", function (e) {
       if (prefersReduced) return;
       const target = e.target.closest(".btn-primary, .btn-secondary, .btn-outline");
@@ -568,6 +572,48 @@
         ripple.remove();
       }, 600);
     });
+  }
+
+  function initCardInteractions() {
+    const cards = document.querySelectorAll(".detail-card, .timeline-card, .countdown-cell, .parents-grid");
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      if (card.dataset.cardInteractiveBound) continue;
+      card.dataset.cardInteractiveBound = "1";
+
+      card.addEventListener("pointermove", function (e) {
+        if (prefersReduced || e.pointerType === "touch") return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const relX = (e.clientX - rect.left) / rect.width;
+        const relY = (e.clientY - rect.top) / rect.height;
+        const clampedX = Math.max(0, Math.min(1, relX));
+        const clampedY = Math.max(0, Math.min(1, relY));
+
+        // Gentle, non-heavy 3D tilt (max ±3.2 deg) + subtle lift
+        const rotY = (clampedX - 0.5) * 6.4;
+        const rotX = (0.5 - clampedY) * 5.6;
+
+        card.style.setProperty("--mx", (clampedX * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (clampedY * 100).toFixed(1) + "%");
+        card.style.setProperty("--ix", ((clampedX - 0.5) * 5).toFixed(2) + "px");
+        card.style.setProperty("--iy", ((clampedY - 0.5) * 5).toFixed(2) + "px");
+        card.style.transform =
+          "perspective(900px) translate3d(0, -3px, 0) rotateX(" +
+          rotX.toFixed(2) +
+          "deg) rotateY(" +
+          rotY.toFixed(2) +
+          "deg)";
+        card.classList.add("is-card-hovered");
+      });
+
+      card.addEventListener("pointerleave", function () {
+        card.style.transform = "";
+        card.style.setProperty("--ix", "0px");
+        card.style.setProperty("--iy", "0px");
+        card.classList.remove("is-card-hovered");
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -628,7 +674,12 @@
 
   window.InviteFX = {
     init: initFX,
-    refreshObservers: initRevealObserver,
+    refreshObservers: function () {
+      initRevealObserver();
+      if (!touchQuery.matches && !prefersReduced) {
+        initCardInteractions();
+      }
+    },
     openCurtains: openCurtains,
     burstPetals: spawnBurst,
     isReducedMotion: function () {
