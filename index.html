@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Join us for an evening of warm blessings, dinner, and celebration.">
   <meta name="twitter:image" content="assets/preview.png">
 
-  <link rel="icon" type="image/svg+xml" href="assets/gallery/06.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/diya.svg">
 
   <!-- Google Fonts (Allowed CDN) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -356,92 +356,35 @@
       </div>
     </section>
 
-    <!-- 10. Gallery (Horizontal Swipe Carousel + Lightbox) -->
-    <section id="gallery" class="section section--maroon-deep reveal" data-reveal="rise">
-      <div class="container">
-        <div class="section-header text-center">
-          <p class="eyebrow" id="galleryEyebrow"></p>
-          <h2 class="section-title" id="galleryTitle"></h2>
-          <p class="mini-quote mini-quote--gold" id="galleryQuote"></p>
-        </div>
-
-        <div class="carousel" role="region" aria-roledescription="carousel" aria-labelledby="galleryTitle">
-          <div class="carousel__viewport" id="galleryTrack" tabindex="0"></div>
-          <div class="carousel__controls">
-            <button type="button" class="carousel__btn" id="galleryPrevBtn" aria-label="Previous artwork">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
-            </button>
-            <div class="carousel__dots" id="galleryDots" role="tablist" aria-label="Gallery slides"></div>
-            <button type="button" class="carousel__btn" id="galleryNextBtn" aria-label="Next artwork">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 18l6-6-6-6"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 11. Pull Quote (Gold Shimmer) -->
-    <section id="quote" class="section section--ivory reveal" data-reveal="veil">
+    <!-- 10. Pull Quote (Gold Shimmer) -->
+    <section id="quote" class="section section--maroon-deep reveal" data-reveal="veil">
       <div class="container container--narrow text-center">
         <blockquote class="pull-quote">
-          <p class="pull-quote__text gold-shimmer" id="pullQuoteText"></p>
-          <footer class="pull-quote__attr" id="pullQuoteAttr"></footer>
+          <p class="pull-quote__text gold-shimmer pull-quote__text--light" id="pullQuoteText"></p>
+          <footer class="pull-quote__attr pull-quote__attr--light" id="pullQuoteAttr"></footer>
         </blockquote>
       </div>
     </section>
 
-    <!-- 12. RSVP & Utility Actions -->
-    <section id="rsvp" class="section section--maroon reveal" data-reveal="rise">
+    <!-- 11. Actions: Get Directions & Share -->
+    <section id="actions" class="section section--maroon reveal" data-reveal="rise">
       <div class="container container--narrow text-center">
-        <p class="eyebrow" id="rsvpEyebrow"></p>
-        <h2 class="section-title" id="rsvpTitle"></h2>
-        <p class="rsvp-deadline" id="rsvpDeadline"></p>
-        <p class="rsvp-prompt" id="rsvpPrompt"></p>
+        <p class="eyebrow" id="actionsEyebrow"></p>
+        <h2 class="section-title" id="actionsTitle"></h2>
 
-        <div class="rsvp-chips" role="group" aria-labelledby="rsvpTitle">
-          <button type="button" class="rsvp-chip rsvp-chip--yes magnetic" data-rsvp="yes">
+        <div class="utility-actions utility-actions--spaced">
+          <a id="actionsDirectionsBtn" class="btn-primary magnetic" target="_blank" rel="noopener noreferrer">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 11.5a8 8 0 0 1-11.8 7L4 19.8l1.3-4A8 8 0 1 1 20 11.5z"/>
+              <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5"/>
             </svg>
-            <span id="rsvpYesLabel"></span>
-          </button>
-          <button type="button" class="rsvp-chip rsvp-chip--maybe magnetic" data-rsvp="maybe">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/>
-            </svg>
-            <span id="rsvpMaybeLabel"></span>
-          </button>
-          <button type="button" class="rsvp-chip rsvp-chip--no magnetic" data-rsvp="no">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 21s-7-4.5-9-9.2C1.2 7.8 4.4 4.5 8 4.5c2 0 3.5 1 4 2.2.5-1.2 2-2.2 4-2.2 3.6 0 6.8 3.3 5 7.3-2 4.7-9 9.2-9 9.2z"/>
-            </svg>
-            <span id="rsvpNoLabel"></span>
-          </button>
-        </div>
-
-        <div class="utility-actions">
-          <button type="button" id="saveDateBtn" class="btn-outline magnetic">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/>
-            </svg>
-            <span id="saveDateLabel"></span>
-          </button>
+            <span id="actionsDirectionsLabel"></span>
+          </a>
           <button type="button" id="shareBtn" class="btn-outline magnetic">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.5-4.5M8.2 13.1l7.5 4.5"/>
             </svg>
             <span id="shareLabel"></span>
           </button>
-          <a id="rsvpDirectionsBtn" class="btn-outline magnetic" target="_blank" rel="noopener noreferrer">
-            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5"/>
-            </svg>
-            <span id="rsvpDirectionsLabel"></span>
-          </a>
         </div>
         <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
       </div>
@@ -466,41 +409,6 @@
       <p class="footer-closing" id="footerClosing"></p>
     </div>
   </footer>
-
-  <!-- Lightbox Modal for Gallery -->
-  <div id="lightboxModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
-    <div class="modal__backdrop" data-close-lightbox></div>
-    <div class="modal__dialog modal__dialog--lightbox">
-      <button type="button" class="modal__close" id="lightboxCloseBtn" aria-label="Close lightbox">&times;</button>
-      <div class="lightbox__media">
-        <button type="button" class="lightbox__nav lightbox__nav--prev" id="lightboxPrevBtn" aria-label="Previous artwork">&#8249;</button>
-        <img id="lightboxImg" src="" alt="">
-        <button type="button" class="lightbox__nav lightbox__nav--next" id="lightboxNextBtn" aria-label="Next artwork">&#8250;</button>
-      </div>
-      <div class="lightbox__caption">
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxCaption"></p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 14. Thank-You Popup Modal after RSVP -->
-  <div id="thankYouModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" hidden>
-    <div class="modal__backdrop" data-close-thankyou></div>
-    <div class="modal__dialog modal__dialog--thankyou">
-      <button type="button" class="modal__close" id="thankYouCloseBtn" aria-label="Close">&times;</button>
-      <div class="thankyou-crest" aria-hidden="true">
-        <svg viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="32" r="28" stroke="#C9A24D" stroke-width="1.4"/>
-          <path d="M32 16C36 23 36 29 32 34C28 29 28 23 32 16Z" fill="#D96B27"/>
-          <path d="M20 35Q32 45 44 35Z" fill="#C9A24D"/>
-        </svg>
-      </div>
-      <h3 class="thankyou-title" id="thankYouTitle"></h3>
-      <p class="thankyou-body" id="thankYouBody"></p>
-      <button type="button" class="btn-primary btn-primary--maroon" id="thankYouDoneBtn"></button>
-    </div>
-  </div>
 
   <script src="data/invite.config.js" defer></script>
   <script src="js/fx.js" defer></script>

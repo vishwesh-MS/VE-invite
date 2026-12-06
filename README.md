@@ -1,6 +1,6 @@
 # Digital Wedding Reception Invitation
 
-A static, mobile-first, bilingual (English & Tamil) digital wedding reception invitation designed for free hosting on GitHub Pages. Everything about the couple, parents, timing, venue, gallery, theme tokens, and copy lives in a single configuration file: [`data/invite.config.js`](data/invite.config.js).
+A static, mobile-first, bilingual (English & Tamil) digital wedding reception invitation designed for free hosting on GitHub Pages. Everything about the couple, parents, timing, venue, theme tokens, and copy lives in a single configuration file: [`data/invite.config.js`](data/invite.config.js).
 
 ---
 
@@ -8,13 +8,13 @@ A static, mobile-first, bilingual (English & Tamil) digital wedding reception in
 
 - **Zero build step**: Pure HTML, CSS, and vanilla JavaScript (`index.html`, `css/style.css`, `js/app.js`, `js/fx.js`).
 - **GitHub Pages project-site safe**: All asset paths are relative, with `.nojekyll` included.
-- **Single-file configuration**: Edit only `data/invite.config.js` (`window.INVITE`) to replace couple names, dates, venue coordinates, timeline, gallery items, colors, and copy.
-- **Guest personalization**: Append `?to=Guest%20Name` (and optionally `&lang=ta`) to personalize the cover greeting and prefilled WhatsApp RSVP message.
+- **Single-file configuration**: Edit only `data/invite.config.js` (`window.INVITE`) to replace couple names, dates, venue coordinates, timeline, colors, and copy.
+- **Guest personalization**: Append `?to=Guest%20Name` (and optionally `&lang=ta`) to personalize the cover greeting.
 - **Bilingual EN / தமிழ் toggle**: Remembers language preference in `localStorage` and pairs `Cormorant Garamond` / `Great Vibes` / `Plus Jakarta Sans` with `Noto Serif Tamil` / `Mukta Malar`.
 - **Live IST countdown**: Automatically switches from countdown to a live *"Celebrating Today"* banner during the event and a *"Thank You"* state afterward.
 - **Optional Muhurtham block**: Toggle `ceremony.enabled = true` in `data/invite.config.js` to show a morning Muhurtham card above the reception details.
-- **RSVP, `.ics` calendar & share**: Pre-filled WhatsApp RSVP chips with a thank-you modal and petal burst, client-side `.ics` download (`Asia/Kolkata` timezone + 24-hour reminder), and Web Share API with clipboard fallback.
-- **Accessible & motion-safe**: Keyboard-navigable gallery lightbox, WCAG AA contrast, semantic landmarks, print-friendly one-page card stylesheet, and full `prefers-reduced-motion` support.
+- **Directions & Share**: Google Maps directions built from `lat,lng`, embedded map with offline fallback, and Web Share API with clipboard copy fallback.
+- **Accessible & motion-safe**: WCAG AA contrast, semantic landmarks, print-friendly one-page card stylesheet, and full `prefers-reduced-motion` support.
 
 ---
 
@@ -74,7 +74,7 @@ http://localhost:8000/?to=Karthik%20Family&lang=ta
 
 All stand-in data is isolated inside [`data/invite.config.js`](data/invite.config.js) (`window.INVITE`).
 
-1. Open `data/invite.config.js` and replace the stand-in values for `couple`, `parents`, `event`, `ceremony` (set `enabled: true` if needed), `venue` (`lat`/`lng`), `timeline`, `rsvp.whatsappNumber`, `compliments`, and `meta.canonicalUrl`.
+1. Open `data/invite.config.js` and replace the stand-in values for `couple`, `parents`, `event`, `ceremony` (set `enabled: true` if needed), `venue` (`lat`/`lng`), `timeline`, `compliments`, and `meta.canonicalUrl`.
 2. Review the `copy.ta` Tamil block with a native speaker to confirm honorifics and family phrasing.
 3. As you replace each field, delete its path from the `dummyFields` array at the bottom of `data/invite.config.js`.
 4. Open the site in your browser with **DevTools Console** open — `console.table()` automatically prints every remaining entry in `dummyFields` (developer-only; never visible on the page) until the checklist is empty.
@@ -93,7 +93,6 @@ https://vishwesh-MS.github.io/VE-invite/?to=Priya%20%26%20Family&lang=ta
 
 ---
 
-## Adding Music & Photos
+## Adding Background Music
 
 - **Background Music**: Drop an `.mp3` file at `assets/audio/theme.mp3`. The floating music toggle button stays hidden while the file is absent and appears automatically once `theme.mp3` exists. Playback only starts after the guest taps **Open Invitation**.
-- **Gallery Photos**: Replace `assets/gallery/01.svg`–`06.svg` with your own optimized photos (e.g., WebP/JPEG under 250 KB each) and update the `src`, `title`, `caption`, and `alt` entries under `window.INVITE.gallery` in `data/invite.config.js`.
