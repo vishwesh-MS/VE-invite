@@ -518,13 +518,28 @@
     if (!grid || !statusEl) return;
 
     const now = Date.now();
-    const startMs = CFG.event.startIso ? Date.parse(CFG.event.startIso) : NaN;
+    const rawStart = (CFG.event.startIso || "").trim();
+    const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(rawStart);
+    const startMs = rawStart
+      ? Date.parse(isDateOnly ? rawStart + "T00:00:00+05:30" : rawStart)
+      : NaN;
     const endMs = CFG.event.endIso ? Date.parse(CFG.event.endIso) : NaN;
 
     if (Number.isNaN(startMs)) {
       grid.hidden = false;
       statusEl.hidden = true;
       setText("cdDays", "$DD");
+      setText("cdHours", "$HH");
+      setText("cdMinutes", "$MM");
+      setText("cdSeconds", "$SS");
+      return;
+    }
+
+    if (isDateOnly) {
+      grid.hidden = false;
+      statusEl.hidden = true;
+      const diffDays = Math.max(0, Math.ceil((startMs - now) / 86400000));
+      setText("cdDays", pad2(diffDays));
       setText("cdHours", "$HH");
       setText("cdMinutes", "$MM");
       setText("cdSeconds", "$SS");

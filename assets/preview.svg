@@ -40,7 +40,7 @@
   <text x="600" y="305" text-anchor="middle" fill="#FBF6EC" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="600">Vijaykrishna  &amp;  Elakkiyadharani</text>
   <line x1="420" y1="342" x2="780" y2="342" stroke="#C9A24D" stroke-width="1.4" opacity="0.8"/>
   <circle cx="600" cy="342" r="5" fill="#D96B27"/>
-  <text x="600" y="405" text-anchor="middle" fill="#F3E8D3" font-family="Georgia, 'Times New Roman', serif" font-size="30">$EVENT_DATE  •  $START_TIME</text>
+  <text x="600" y="405" text-anchor="middle" fill="#F3E8D3" font-family="Georgia, 'Times New Roman', serif" font-size="30">Sunday, 24 January 2027  •  $START_TIME</text>
   <text x="600" y="456" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="24">$VENUE_NAME, $CITY</text>
   <text x="600" y="532" text-anchor="middle" fill="#FBF6EC" opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="3">$HASHTAG</text>
 </svg>
