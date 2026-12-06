@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Reception Invitation</title>
+  <meta name="description" content="You are warmly invited to join us for an evening of blessings, music, and celebration.">
+  <meta name="theme-color" content="#4A0E1C">
+  <link rel="canonical" href="">
+
+  <!-- Open Graph & WhatsApp Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wedding Reception Invitation">
+  <meta property="og:description" content="Join us for an evening of warm blessings, dinner, and celebration.">
+  <meta property="og:image" content="assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Digital Wedding Reception Invitation Card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wedding Reception Invitation">
+  <meta name="twitter:description" content="Join us for an evening of warm blessings, dinner, and celebration.">
+  <meta name="twitter:image" content="assets/preview.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/diya.svg">
+
+  <!-- Google Fonts (Allowed CDN) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Mukta+Malar:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="invitation">
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient Petal Canvas & Desktop Pointer Glow -->
+  <canvas id="petalCanvas" class="petal-canvas" aria-hidden="true"></canvas>
+  <div id="pointerAura" class="pointer-aura" aria-hidden="true"></div>
+
+  <!-- Top-Left Back to Cover Link -->
+  <nav class="floating-nav-left" aria-label="Cover navigation">
+    <a href="index.html" id="backToCoverLink" class="pill-control">
+      <svg class="icon-svg arrow-glide-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 18l-6-6 6-6"/>
+      </svg>
+      <span id="backToCoverLabel">Cover</span>
+    </a>
+  </nav>
+
+  <!-- Fixed Utility Controls: Language Toggle & Optional Music Toggle -->
+  <div class="floating-controls" role="region" aria-label="Invitation controls">
+    <button type="button" id="langToggle" class="pill-control" aria-label="Switch language">
+      <span class="pill-control__dot" aria-hidden="true"></span>
+      <span id="langToggleLabel">தமிழ்</span>
+    </button>
+    <button type="button" id="musicToggle" class="pill-control pill-control--icon" hidden aria-pressed="false" aria-label="Play background music">
+      <svg class="icon-svg icon-music-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V6l10-2v12"/>
+        <circle cx="6.5" cy="18" r="2.5"/>
+        <circle cx="16.5" cy="16" r="2.5"/>
+      </svg>
+      <svg class="icon-svg icon-music-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V6l10-2v12"/>
+        <circle cx="6.5" cy="18" r="2.5"/>
+        <circle cx="16.5" cy="16" r="2.5"/>
+        <path d="M3 3l18 18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Invitation Content (Always Visible on Dedicated Webpage) -->
+  <main id="invitationMain" class="invitation-main is-unlocked page-reveal-enter">
+
+    <!-- 1. Blessing Line & Parents Invite -->
+    <section id="blessing" class="section section--ivory section--top-padded reveal" data-reveal="rise">
+      <div class="container container--narrow text-center">
+        <div class="temple-divider" aria-hidden="true">
+          <svg viewBox="0 0 240 28" fill="none">
+            <path d="M10 14H92M148 14H230" stroke="currentColor" stroke-width="1"/>
+            <path d="M120 4L129 14L120 24L111 14Z" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="120" cy="14" r="3" fill="#D96B27"/>
+          </svg>
+        </div>
+
+        <p class="mini-quote" id="blessingQuote"></p>
+        <p class="eyebrow eyebrow--dark" id="blessingPrefix"></p>
+
+        <div class="parents-grid">
+          <div class="parents-block reveal-child" data-reveal="slide-left">
+            <p class="parents-names" id="groomParents"></p>
+            <p class="parents-role" id="groomParentsRole"></p>
+          </div>
+          <span class="parents-amp" id="parentsAnd" aria-hidden="true"></span>
+          <div class="parents-block reveal-child" data-reveal="slide-right">
+            <p class="parents-names" id="brideParents"></p>
+            <p class="parents-role" id="brideParentsRole"></p>
+          </div>
+        </div>
+
+        <p class="invite-sentence" id="inviteSentence"></p>
+        <h1 class="couple-full-heading">
+          <span id="groomFull"></span>
+          <span class="couple-full-heading__mark" id="coupleMark"></span>
+          <span id="brideFull"></span>
+        </h1>
+
+        <!-- Animated Scroll-Flow Pointer Guide -->
+        <a href="#verse" class="scroll-guide" aria-label="Scroll to explore">
+          <span class="scroll-guide__label" id="scrollHintLabel"></span>
+          <span class="scroll-guide__track" aria-hidden="true">
+            <span class="scroll-guide__dot"></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Verse Block (3 Original Lines) -->
+    <section id="verse" class="section section--maroon reveal" data-reveal="veil">
+      <div class="container container--narrow text-center">
+        <div class="verse-frame">
+          <div class="diya-badge" aria-hidden="true">
+            <div class="diya-glow diya-glow--sm"></div>
+            <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3c2.2 2.7 2.2 5.2 0 7.4-2.2-2.2-2.2-4.7 0-7.4z" fill="#D96B27" stroke="#E7CA7E"/>
+              <path d="M4.5 14.5c3.2 4.5 11.8 4.5 15 0-3.5 1.6-11.5 1.6-15 0z" fill="#C9A24D" stroke="#E7CA7E"/>
+              <path d="M8 19h8" stroke="#E7CA7E"/>
+            </svg>
+          </div>
+          <p class="eyebrow" id="verseTitle"></p>
+          <blockquote class="verse-lines" id="verseLines"></blockquote>
+          <p class="mini-quote mini-quote--gold" id="verseQuote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Story / Theme Section -->
+    <section id="story" class="section section--ivory reveal" data-reveal="rise">
+      <div class="container story-layout">
+        <div class="story-art reveal-child" data-reveal="slide-left" data-parallax="0.1" aria-hidden="true">
+          <svg class="story-mandala" viewBox="0 0 260 260" fill="none">
+            <circle cx="130" cy="130" r="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+            <circle cx="130" cy="130" r="96" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M130 24 C150 64, 150 96, 130 130 C110 96, 110 64, 130 24 Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M130 236 C150 196, 150 164, 130 130 C110 164, 110 196, 130 236 Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M24 130 C64 110, 96 110, 130 130 C96 150, 64 150, 24 130 Z" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M236 130 C196 110, 164 110, 130 130 C164 150, 196 150, 236 130 Z" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <div class="story-monogram" id="storyMonogram"></div>
+        </div>
+        <div class="story-copy reveal-child" data-reveal="slide-right">
+          <p class="eyebrow eyebrow--dark" id="storyEyebrow"></p>
+          <h2 class="section-title section-title--dark" id="storyTitle"></h2>
+          <div class="story-paragraphs" id="storyParagraphs"></div>
+          <p class="mini-quote mini-quote--dark" id="storyQuote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Live Countdown -->
+    <section id="countdown" class="section section--maroon-deep reveal" data-reveal="rise">
+      <div class="container container--narrow text-center">
+        <p class="eyebrow" id="countdownEyebrow"></p>
+        <h2 class="section-title" id="countdownTitle"></h2>
+
+        <div class="countdown-grid" id="countdownGrid" role="timer" aria-live="off">
+          <div class="countdown-cell reveal-stagger">
+            <span class="countdown-value" id="cdDays">00</span>
+            <span class="countdown-label" id="cdDaysLabel"></span>
+          </div>
+          <div class="countdown-cell reveal-stagger">
+            <span class="countdown-value" id="cdHours">00</span>
+            <span class="countdown-label" id="cdHoursLabel"></span>
+          </div>
+          <div class="countdown-cell reveal-stagger">
+            <span class="countdown-value" id="cdMinutes">00</span>
+            <span class="countdown-label" id="cdMinutesLabel"></span>
+          </div>
+          <div class="countdown-cell reveal-stagger">
+            <span class="countdown-value" id="cdSeconds">00</span>
+            <span class="countdown-label" id="cdSecondsLabel"></span>
+          </div>
+        </div>
+
+        <div class="countdown-status" id="countdownStatus" hidden>
+          <h3 class="countdown-status__title" id="countdownStatusTitle"></h3>
+          <p class="countdown-status__subtitle" id="countdownStatusSubtitle"></p>
+        </div>
+
+        <p class="mini-quote mini-quote--gold" id="countdownQuote"></p>
+      </div>
+    </section>
+
+    <!-- 5. Detail Cards (Optional Muhurtham + Reception Details) -->
+    <section id="details" class="section section--ivory reveal" data-reveal="rise">
+      <div class="container">
+        <div class="section-header text-center">
+          <p class="eyebrow eyebrow--dark" id="detailsEyebrow"></p>
+          <h2 class="section-title section-title--dark" id="detailsTitle"></h2>
+        </div>
+
+        <!-- Optional Muhurtham Ceremony Card (Rendered only when ceremony.enabled = true) -->
+        <div id="ceremonyContainer" class="ceremony-wrap" hidden></div>
+
+        <!-- Reception Detail Cards -->
+        <div class="details-grid" id="detailsGrid">
+          <article class="detail-card reveal-stagger">
+            <div class="detail-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M3 10h18"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="detail-card__label" id="detailDateLabel"></h3>
+            <p class="detail-card__value" id="detailDateValue"></p>
+          </article>
+
+          <article class="detail-card reveal-stagger">
+            <div class="detail-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+              </svg>
+            </div>
+            <h3 class="detail-card__label" id="detailTimeLabel"></h3>
+            <p class="detail-card__value" id="detailTimeValue"></p>
+          </article>
+
+          <article class="detail-card reveal-stagger">
+            <div class="detail-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>
+              </svg>
+            </div>
+            <h3 class="detail-card__label" id="detailVenueLabel"></h3>
+            <p class="detail-card__value" id="detailVenueValue"></p>
+          </article>
+
+          <article class="detail-card reveal-stagger">
+            <div class="detail-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.2 5.2L20 9.2l-4 3.9.9 5.6L12 16l-4.9 2.7.9-5.6-4-3.9 5.8-1z"/>
+              </svg>
+            </div>
+            <h3 class="detail-card__label" id="detailDressLabel"></h3>
+            <p class="detail-card__value" id="detailDressValue"></p>
+          </article>
+        </div>
+
+        <div class="details-cta text-center">
+          <a id="detailsDirectionsBtn" class="btn-secondary magnetic" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-svg arrow-glide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5"/>
+            </svg>
+            <span id="detailsDirectionsLabel"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Evening Timeline (Scroll-Drawn Vertical Line) -->
+    <section id="timeline" class="section section--maroon reveal" data-reveal="rise">
+      <div class="container container--narrow">
+        <div class="section-header text-center">
+          <p class="eyebrow" id="timelineEyebrow"></p>
+          <h2 class="section-title" id="timelineTitle"></h2>
+          <p class="mini-quote mini-quote--gold" id="timelineQuote"></p>
+        </div>
+
+        <div class="timeline-track" id="timelineTrack">
+          <div class="timeline-line" aria-hidden="true">
+            <div class="timeline-line__fill" id="timelineLineFill"></div>
+          </div>
+          <ol class="timeline-list" id="timelineList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Venue Section & Lazy Map -->
+    <section id="venue" class="section section--ivory reveal" data-reveal="rise">
+      <div class="container venue-layout">
+        <div class="venue-info reveal-child" data-reveal="slide-left">
+          <p class="eyebrow eyebrow--dark" id="venueEyebrow"></p>
+          <h2 class="section-title section-title--dark" id="venueTitle"></h2>
+          <h3 class="venue-name" id="venueName"></h3>
+          <address class="venue-address" id="venueAddress"></address>
+          <p class="venue-note" id="venueNote"></p>
+          <a id="venueMapsBtn" class="btn-primary btn-primary--maroon magnetic" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>
+            </svg>
+            <span id="openInMapsLabel"></span>
+          </a>
+        </div>
+
+        <div class="venue-map-card reveal-child" data-reveal="slide-right">
+          <iframe
+            id="venueMapIframe"
+            class="venue-map-iframe"
+            title="Venue location map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+          <div class="venue-map-fallback" id="venueMapFallback" hidden>
+            <p id="mapFallbackText"></p>
+            <a id="venueMapFallbackBtn" class="btn-secondary" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Pull Quote (Gold Shimmer) -->
+    <section id="quote" class="section section--maroon-deep reveal" data-reveal="veil">
+      <div class="container container--narrow text-center">
+        <blockquote class="pull-quote">
+          <p class="pull-quote__text gold-shimmer pull-quote__text--light" id="pullQuoteText"></p>
+          <footer class="pull-quote__attr pull-quote__attr--light" id="pullQuoteAttr"></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- 9. Actions: Get Directions & Share -->
+    <section id="actions" class="section section--maroon reveal" data-reveal="rise">
+      <div class="container container--narrow text-center">
+        <p class="eyebrow" id="actionsEyebrow"></p>
+        <h2 class="section-title" id="actionsTitle"></h2>
+
+        <div class="utility-actions utility-actions--spaced">
+          <a id="actionsDirectionsBtn" class="btn-primary magnetic" target="_blank" rel="noopener noreferrer">
+            <svg class="icon-svg arrow-glide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.4 13.4 8.5 15.5 10.6 10.6 15.5 8.5"/>
+            </svg>
+            <span id="actionsDirectionsLabel"></span>
+          </a>
+          <button type="button" id="shareBtn" class="btn-outline magnetic">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.9l7.5-4.5M8.2 13.1l7.5 4.5"/>
+            </svg>
+            <span id="shareLabel"></span>
+          </button>
+        </div>
+        <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. Footer (Monogram Easter Egg, Hashtag, Compliments, Closing) -->
+  <footer id="footer" class="site-footer is-unlocked">
+    <div class="container container--narrow text-center">
+      <button type="button" id="easterMonogramBtn" class="footer-monogram" aria-label="Wedding crest">
+        <span id="footerMonogramText"></span>
+      </button>
+      <p class="footer-easter-hint" id="footerEasterHint"></p>
+      <p class="footer-hashtag" id="footerHashtag"></p>
+
+      <div class="compliments-box">
+        <p class="compliments-heading" id="complimentsHeading"></p>
+        <ul class="compliments-list" id="complimentsList"></ul>
+      </div>
+
+      <p class="footer-closing" id="footerClosing"></p>
+    </div>
+  </footer>
+
+  <script src="data/invite.config.js" defer></script>
+  <script src="js/fx.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

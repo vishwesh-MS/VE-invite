@@ -3,7 +3,7 @@
  * DIGITAL WEDDING RECEPTION INVITATION — SINGLE SOURCE OF TRUTH
  * ============================================================================
  * Edit ONLY this file to customize the couple, parents, event timing, venue,
- * gallery, theme tokens, and bilingual copy (English & Tamil).
+ * theme tokens, and bilingual copy (English & Tamil).
  *
  * Injection workflow:
  *   1. Replace any stand-in values below with your real details.
@@ -58,9 +58,13 @@ window.INVITE = {
 
   couple: {
     groomFirst: "Aravind",
+    groomFirstTa: "அரவிந்த்",
     groomFull: "Aravind Karthikeyan",
+    groomFullTa: "அரவிந்த் கார்த்திகேயன்",
     brideFirst: "Keerthana",
+    brideFirstTa: "கீர்த்தனா",
     brideFull: "Keerthana Subramanian",
+    brideFullTa: "கீர்த்தனா சுப்ரமணியன்",
     monogram: "A ❦ K",
     monogramLeft: "A",
     monogramRight: "K",
@@ -122,8 +126,8 @@ window.INVITE = {
       ta: "ஸ்ரீ லக்ஷ்மி கல்யாண மண்டபம்",
     },
     note: {
-      en: "Followed by traditional morning feast",
-      ta: "தொடர்ந்து காலை விருந்து உபசரிப்பு",
+      en: "Followed by a traditional morning feast.",
+      ta: "தொடர்ந்து காலை விருந்து உபசரிப்பு நடைபெறும்.",
     },
   },
 
@@ -159,15 +163,15 @@ window.INVITE = {
       },
     },
     {
-      time: { en: "7:00 PM", ta: "இரவு 7:00" },
+      time: { en: "7:00 PM", ta: "மாலை 7:00" },
       title: { en: "Couple's entrance", ta: "மணமக்கள் வருகை" },
       detail: {
-        en: "Aravind & Keerthana step onto the mandapam stage amid blessings.",
-        ta: "பெரியோர்களின் ஆசியுடன் மணமக்கள் அரவிந்த் & கீர்த்தனா மேடைக்கு வருகை.",
+        en: "{groom} and {bride} step onto the mandapam stage amid warm blessings.",
+        ta: "பெரியோர்களின் ஆசியுடன் மணமக்கள் {groom} மற்றும் {bride} மேடைக்கு வருகை தருகிறார்கள்.",
       },
     },
     {
-      time: { en: "7:30 PM", ta: "இரவு 7:30" },
+      time: { en: "7:30 PM", ta: "மாலை 7:30" },
       title: { en: "Blessings and photographs", ta: "வாழ்த்துகளும் புகைப்படங்களும்" },
       detail: {
         en: "Share your warm wishes, laughter, and timeless portraits together.",
@@ -178,15 +182,15 @@ window.INVITE = {
       time: { en: "8:00 PM", ta: "இரவு 8:00" },
       title: { en: "Dinner", ta: "இரவு விருந்து" },
       detail: {
-        en: "A traditional South Indian festive feast served on banana leaf.",
-        ta: "அறுசுவை நிறைந்த பாரம்பரியத் தென்னிந்திய விருந்து உபசரிப்பு.",
+        en: "A traditional South Indian festive feast served on a banana leaf.",
+        ta: "வாழை இலையில் அறுசுவை நிறைந்த பாரம்பரியத் தென்னிந்திய விருந்து.",
       },
     },
     {
       time: { en: "9:30 PM", ta: "இரவு 9:30" },
-      title: { en: "Farewell", ta: "நன்றி நவிலல்" },
+      title: { en: "Farewell", ta: "மங்கல நிறைவு" },
       detail: {
-        en: "Sweet thamboolam bags and heartfelt gratitude for gracing our night.",
+        en: "Sweet thamboolam bags and heartfelt gratitude for gracing our evening.",
         ta: "மங்கலத் தாம்பூலத்துடன் உங்கள் வருகைக்கு மனமார்ந்த நன்றிகள்.",
       },
     },
@@ -219,22 +223,25 @@ window.INVITE = {
     en: {
       langLabel: "தமிழ்",
       langAria: "Switch language to Tamil",
+      backToCover: "Cover",
+      backToCoverAria: "Return to the cover page",
+      scrollHint: "Scroll to explore",
       loaderText: "Preparing your invitation",
       skipLoader: "Skip",
       coverEyebrow: "With Warm Blessings",
       coverGreetingNamed: "Dear {guest},",
       coverGreetingGeneric: "Dear Family & Friends,",
-      coverInviteLine: "Together with their families, joyfully invite you to the",
+      coverInviteLine: "With the joy of both families, we warmly invite you to the {event} of",
       wedsWord: "weds",
       openInviteBtn: "Open Invitation",
-      openInviteSub: "Tap to unseal the evening",
+      openInviteSub: "Tap to open the full invitation",
       blessingQuote: "May every lamp lit tonight brighten a lifetime of quiet kindness.",
-      blessingPrefix: "With the blessings of",
+      blessingPrefix: "Cordially Invited By",
       andConnector: "&",
-      parentsGroomRole: "Son of",
-      parentsBrideRole: "Daughter of",
+      parentsGroomRole: "Parents of {name}",
+      parentsBrideRole: "Parents of {name}",
       inviteSentence:
-        "request the honor of your gracious presence and blessings at the Wedding Reception of",
+        "request the honor of your gracious presence and blessings at the {event} of",
       verseTitle: "Sacred Promise",
       verseLines: [
         "Two quiet rivers learn the same gentle song,",
@@ -246,7 +253,7 @@ window.INVITE = {
       storyTitle: "Two Hearts, One Gracious Horizon",
       storyParagraphs: [
         "What began as respectful conversations between two families soon blossomed into an effortless understanding—rooted in shared values, quiet humor, and a love for unhurried evenings.",
-        "On this March twilight in Madurai, under the warmth of brass lamps and familiar melodies, Aravind and Keerthana step forward together to celebrate love strengthened by family.",
+        "On an auspicious March evening in Madurai, beneath the glow of brass lamps and familiar melodies, {groom} and {bride} step forward together to celebrate a bond strengthened by family.",
       ],
       storyQuote: "True companionship is built in gentle moments remembered forever.",
       countdownEyebrow: "Counting Down To Dusk",
@@ -259,7 +266,7 @@ window.INVITE = {
         seconds: "Seconds",
       },
       countdownLiveTitle: "Celebrating Today",
-      countdownLiveSubtitle: "The lamps are lit and the mandapam awaits your warm presence.",
+      countdownLiveSubtitle: "The lamps are lit, and the mandapam awaits your warm presence.",
       countdownPastTitle: "Thank You For Celebrating With Us",
       countdownPastSubtitle: "Your blessings and warmth remain the brightest memory of our evening.",
       detailsEyebrow: "Celebration Details",
@@ -274,9 +281,9 @@ window.INVITE = {
       timelineQuote: "An unhurried evening woven with music, blessings, and shared laughter.",
       venueEyebrow: "The Mandapam",
       venueTitle: "Venue & Map",
-      venueNote: "Valet parking and wheelchair access are available at the main temple-street entrance.",
+      venueNote: "Valet parking and wheelchair access are available at the main Temple Car Street entrance.",
       openInMapsBtn: "Open in Google Maps",
-      mapFallbackText: "Interactive map preview unavailable offline. Use the button below for turn-by-turn directions.",
+      mapFallbackText: "Interactive map preview is unavailable right now. Use the button below for turn-by-turn directions.",
       pullQuote: "“Two lives, one sacred courtyard—lit by family, laughter, and quiet grace.”",
       pullQuoteAttribution: "With gratitude for your presence",
       actionsEyebrow: "Celebrate With Us",
@@ -300,22 +307,25 @@ window.INVITE = {
     ta: {
       langLabel: "English",
       langAria: "Switch language to English",
+      backToCover: "முகப்பு",
+      backToCoverAria: "முகப்புப் பக்கத்திற்குத் திரும்புக",
+      scrollHint: "கீழே பார்க்கவும்",
       loaderText: "அழைப்பிதழ் தயாராகிறது",
       skipLoader: "தவிர்",
       coverEyebrow: "நல்வாழ்த்துகளுடன்",
       coverGreetingNamed: "அன்பார்ந்த {guest} அவர்களுக்கு,",
       coverGreetingGeneric: "அன்பார்ந்த உறவினர்கள் & நண்பர்களுக்கு,",
-      coverInviteLine: "இரு குடும்பத்தாரும் மகிழ்வுடன் அழைக்கும்",
-      wedsWord: "மணவிழா",
+      coverInviteLine: "இரு குடும்பத்தாரும் மகிழ்வுடன் அழைக்கும் {event}",
+      wedsWord: "❦",
       openInviteBtn: "அழைப்பிதழைத் திறக்கவும்",
-      openInviteSub: "தொடர்ந்து காணத் தட்டவும்",
+      openInviteSub: "முழு அழைப்பிதழைக் காணத் தட்டவும்",
       blessingQuote: "இன்று ஏற்றப்படும் ஒவ்வொரு சுடரும், வாழ்நாள் முழுமைக்கும் ஒளி தரட்டும்.",
-      blessingPrefix: "பெரியோர்களின் நல்லாசியுடன்",
+      blessingPrefix: "அன்புடன் அழைப்பவர்கள்",
       andConnector: "மற்றும்",
-      parentsGroomRole: "மகன்",
-      parentsBrideRole: "மகள்",
+      parentsGroomRole: "{name} அவர்களின் பெற்றோர்",
+      parentsBrideRole: "{name} அவர்களின் பெற்றோர்",
       inviteSentence:
-        "மணமக்கள் வருகையை வாழ்த்திடவும், தாங்கள் நேரில் கலந்துகொண்டு சிறப்பித்திடவும் அன்புடன் அழைக்கிறோம்:",
+        "தாங்கள் குடும்பத்துடன் வருகை தந்து சிறப்பித்திட அன்புடன் அழைக்கிறோம்:",
       verseTitle: "மங்கல வாழ்த்து",
       verseLines: [
         "இரு நதிகள் ஒரே இனிய தாளத்தில் இணைவது போல,",
@@ -327,7 +337,7 @@ window.INVITE = {
       storyTitle: "இரு இதயங்கள், ஒரே இனிய பயணம்",
       storyParagraphs: [
         "இரு குடும்பங்களின் மதிப்பும் மரியாதையும் நிறைந்த உரையாடலாய் தொடங்கிய உறவு, ஒரே சிந்தனையும் புன்னகையும் கொண்ட ஆழமான புரிதலாய் மலர்ந்தது.",
-        "மதுரையின் இனிய மார்ச் மாலைப் பொழுதில், குத்துவிளக்கு ஒளியிலும் மங்கல இசையிலும் அரவிந்த் மற்றும் கீர்த்தனா தங்களது புதிய பயணத்தை உங்கள் ஆசியுடன் கொண்டாடுகின்றனர்.",
+        "மதுரையின் மங்கல மார்ச் மாலைப் பொழுதில், குத்துவிளக்கு ஒளியிலும் இனிய இசையிலும் {groom} மற்றும் {bride} தங்களது புதிய பயணத்தை உங்கள் ஆசியுடன் கொண்டாடுகின்றனர்.",
       ],
       storyQuote: "நெஞ்சில் நிலைக்கும் மென்மையான தருணங்களே உண்மையான துணையை உருவாக்குகின்றன.",
       countdownEyebrow: "மங்கல வேளை நெருங்குகிறது",

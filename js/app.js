@@ -2,10 +2,12 @@
  * ============================================================================
  * INVITATION APPLICATION CONTROLLER (js/app.js)
  * ============================================================================
- * Renders the entire invitation from `window.INVITE`, manages personalization,
- * EN/TA language switching, live IST countdown, optional Muhurtham block,
- * Google Maps integration, Directions & Web Share, optional audio toggle,
- * and 5-tap monogram Easter egg.
+ * Supports both pages:
+ *   - index.html (data-page="cover"): loader, personalization, curtain transition
+ *     to invitation.html
+ *   - invitation.html (data-page="invitation"): blessing, verse, story, live
+ *     countdown, details, timeline, venue & map, pull quote, directions & share,
+ *     and footer Easter egg.
  */
 (function () {
   "use strict";
@@ -15,11 +17,13 @@
 
   const STORAGE_LANG_KEY = "ve_invite_lang";
   const STORAGE_MUTE_KEY = "ve_invite_muted";
+  const SESSION_AUTOPLAY_KEY = "ve_invite_autoplay";
 
   const state = {
+    page: document.body ? document.body.getAttribute("data-page") || "cover" : "cover",
     lang: "en",
     guestName: "",
-    isOpened: false,
+    isNavigating: false,
     audio: null,
     audioAvailable: false,
     audioMuted: false,
@@ -31,17 +35,17 @@
   /* ------------------------------------------------------------------------
    * Helpers
    * ---------------------------------------------------------------------- */
-  function safeStorageGet(key) {
+  function safeStorageGet(store, key) {
     try {
-      return window.localStorage.getItem(key);
+      return store.getItem(key);
     } catch (_) {
       return null;
     }
   }
 
-  function safeStorageSet(key, value) {
+  function safeStorageSet(store, key, value) {
     try {
-      window.localStorage.setItem(key, value);
+      store.setItem(key, value);
     } catch (_) {
       // Ignore storage failures in private browsing
     }
@@ -65,15 +69,34 @@
 
     if (langParam === "en" || langParam === "ta") {
       state.lang = langParam;
-      safeStorageSet(STORAGE_LANG_KEY, langParam);
+      safeStorageSet(window.localStorage, STORAGE_LANG_KEY, langParam);
     } else {
-      const saved = safeStorageGet(STORAGE_LANG_KEY);
+      const saved = safeStorageGet(window.localStorage, STORAGE_LANG_KEY);
       if (saved === "en" || saved === "ta") {
         state.lang = saved;
       }
     }
 
-    state.audioMuted = safeStorageGet(STORAGE_MUTE_KEY) === "true";
+    state.audioMuted = safeStorageGet(window.localStorage, STORAGE_MUTE_KEY) === "true";
+  }
+
+  function buildPageUrl(targetFile) {
+    const params = new URLSearchParams();
+    if (state.guestName) params.set("to", state.guestName);
+    params.set("lang", state.lang);
+    const qs = params.toString();
+    return qs ? targetFile + "?" + qs : targetFile;
+  }
+
+  function syncNavLinks() {
+    const openBtn = document.getElementById("openInviteBtn");
+    if (openBtn) {
+      openBtn.setAttribute("href", buildPageUrl("invitation.html"));
+    }
+    const backLink = document.getElementById("backToCoverLink");
+    if (backLink) {
+      backLink.setAttribute("href", buildPageUrl("index.html"));
+    }
   }
 
   function pick(obj, fallback) {
@@ -81,6 +104,13 @@
       return obj[state.lang] !== undefined ? obj[state.lang] : obj.en;
     }
     return obj !== undefined ? obj : fallback;
+  }
+
+  function pickCouple(key) {
+    if (state.lang === "ta" && CFG.couple[key + "Ta"]) {
+      return CFG.couple[key + "Ta"];
+    }
+    return CFG.couple[key];
   }
 
   function formatTemplate(str, vars) {
@@ -206,159 +236,176 @@
     const copy = CFG.copy[state.lang] || CFG.copy.en;
     document.documentElement.lang = state.lang;
 
+    const coupleVars = {
+      groom: pickCouple("groomFirst"),
+      bride: pickCouple("brideFirst"),
+      event: pick(CFG.event.name),
+    };
+
     // Language toggle button
     setText("langToggleLabel", copy.langLabel);
     const langBtn = document.getElementById("langToggle");
     if (langBtn) langBtn.setAttribute("aria-label", copy.langAria);
 
-    // Loader
-    setText("loaderMonogram", CFG.couple.monogram);
-    setText("loaderText", copy.loaderText);
-    setText("skipLoaderBtn", copy.skipLoader);
+    // Back-to-cover link (on invitation.html)
+    setText("backToCoverLabel", copy.backToCover);
+    const backLink = document.getElementById("backToCoverLink");
+    if (backLink) backLink.setAttribute("aria-label", copy.backToCoverAria);
+    syncNavLinks();
 
-    // Cover
-    setText("coverEyebrow", copy.coverEyebrow);
-    const greetingText = state.guestName
-      ? formatTemplate(copy.coverGreetingNamed, { guest: state.guestName })
-      : copy.coverGreetingGeneric;
-    setText("coverGreeting", greetingText);
-    setText("coverInviteLine", copy.coverInviteLine + " " + pick(CFG.event.name));
-    setText("coverGroom", CFG.couple.groomFirst);
-    setText("coverWeds", copy.wedsWord);
-    setText("coverBride", CFG.couple.brideFirst);
-    setText("coverMeta", pick(CFG.event.dateDisplay) + "  •  " + pick(CFG.venue.cityShort));
-    setText("openInviteLabel", copy.openInviteBtn);
-    setText("openInviteSub", copy.openInviteSub);
+    if (state.page === "cover") {
+      // Loader
+      setText("loaderMonogram", CFG.couple.monogram);
+      setText("loaderText", copy.loaderText);
+      setText("skipLoaderBtn", copy.skipLoader);
 
-    // Blessing & Parents
-    setText("blessingQuote", copy.blessingQuote);
-    setText("blessingPrefix", copy.blessingPrefix);
-    setText("groomParents", pick(CFG.parents.groom));
-    setText("groomParentsRole", copy.parentsGroomRole + " " + CFG.couple.groomFirst);
-    setText("parentsAnd", copy.andConnector);
-    setText("brideParents", pick(CFG.parents.bride));
-    setText("brideParentsRole", copy.parentsBrideRole + " " + CFG.couple.brideFirst);
-    setText("inviteSentence", copy.inviteSentence);
-    setText("groomFull", CFG.couple.groomFull);
-    setText("coupleMark", CFG.couple.monogramMark || "&");
-    setText("brideFull", CFG.couple.brideFull);
+      // Cover
+      setText("coverEyebrow", copy.coverEyebrow);
+      const greetingText = state.guestName
+        ? formatTemplate(copy.coverGreetingNamed, { guest: state.guestName })
+        : copy.coverGreetingGeneric;
+      setText("coverGreeting", greetingText);
+      setText("coverInviteLine", formatTemplate(copy.coverInviteLine, coupleVars));
+      setText("coverGroom", pickCouple("groomFirst"));
+      setText("coverWeds", copy.wedsWord);
+      setText("coverBride", pickCouple("brideFirst"));
+      setText("coverMeta", pick(CFG.event.dateDisplay) + "  •  " + pick(CFG.venue.cityShort));
+      setText("openInviteLabel", copy.openInviteBtn);
+      setText("openInviteSub", copy.openInviteSub);
+    } else {
+      // Scroll hint
+      setText("scrollHintLabel", copy.scrollHint);
 
-    // Verse block
-    setText("verseTitle", copy.verseTitle);
-    const verseEl = document.getElementById("verseLines");
-    if (verseEl) {
-      verseEl.innerHTML = "";
-      (copy.verseLines || []).forEach(function (line) {
-        const p = document.createElement("p");
-        p.textContent = line;
-        verseEl.appendChild(p);
-      });
+      // Blessing & Parents
+      setText("blessingQuote", copy.blessingQuote);
+      setText("blessingPrefix", copy.blessingPrefix);
+      setText("groomParents", pick(CFG.parents.groom));
+      setText("groomParentsRole", formatTemplate(copy.parentsGroomRole, { name: pickCouple("groomFirst") }));
+      setText("parentsAnd", copy.andConnector);
+      setText("brideParents", pick(CFG.parents.bride));
+      setText("brideParentsRole", formatTemplate(copy.parentsBrideRole, { name: pickCouple("brideFirst") }));
+      setText("inviteSentence", formatTemplate(copy.inviteSentence, coupleVars));
+      setText("groomFull", pickCouple("groomFull"));
+      setText("coupleMark", CFG.couple.monogramMark || "&");
+      setText("brideFull", pickCouple("brideFull"));
+
+      // Verse block
+      setText("verseTitle", copy.verseTitle);
+      const verseEl = document.getElementById("verseLines");
+      if (verseEl) {
+        verseEl.innerHTML = "";
+        (copy.verseLines || []).forEach(function (line) {
+          const p = document.createElement("p");
+          p.textContent = line;
+          verseEl.appendChild(p);
+        });
+      }
+      setText("verseQuote", copy.verseQuote);
+
+      // Story section
+      setText("storyMonogram", CFG.couple.monogram);
+      setText("storyEyebrow", copy.storyEyebrow);
+      setText("storyTitle", copy.storyTitle);
+      const storyParasEl = document.getElementById("storyParagraphs");
+      if (storyParasEl) {
+        storyParasEl.innerHTML = "";
+        (copy.storyParagraphs || []).forEach(function (para) {
+          const p = document.createElement("p");
+          p.textContent = formatTemplate(para, coupleVars);
+          storyParasEl.appendChild(p);
+        });
+      }
+      setText("storyQuote", copy.storyQuote);
+
+      // Countdown labels
+      setText("countdownEyebrow", copy.countdownEyebrow);
+      setText("countdownTitle", copy.countdownTitle);
+      setText("cdDaysLabel", copy.countdownLabels.days);
+      setText("cdHoursLabel", copy.countdownLabels.hours);
+      setText("cdMinutesLabel", copy.countdownLabels.minutes);
+      setText("cdSecondsLabel", copy.countdownLabels.seconds);
+      setText("countdownQuote", copy.countdownQuote);
+      updateCountdown();
+
+      // Details & Optional Ceremony block
+      setText("detailsEyebrow", copy.detailsEyebrow);
+      setText("detailsTitle", copy.detailsTitle);
+      renderCeremony();
+      setText("detailDateLabel", copy.detailsDateLabel);
+      setText("detailDateValue", pick(CFG.event.dateDisplay));
+      setText("detailTimeLabel", copy.detailsTimeLabel);
+      setText("detailTimeValue", pick(CFG.event.timeDisplay));
+      setText("detailVenueLabel", copy.detailsVenueLabel);
+      setText("detailVenueValue", pick(CFG.venue.name) + ", " + pick(CFG.venue.cityShort));
+      setText("detailDressLabel", copy.detailsDressLabel);
+      setText("detailDressValue", pick(CFG.event.dressCode));
+
+      const directionsUrl = buildDirectionsUrl();
+      const detailsDirBtn = document.getElementById("detailsDirectionsBtn");
+      if (detailsDirBtn) detailsDirBtn.href = directionsUrl;
+      setText("detailsDirectionsLabel", copy.directionsBtn);
+
+      // Timeline
+      setText("timelineEyebrow", copy.timelineEyebrow);
+      setText("timelineTitle", copy.timelineTitle);
+      setText("timelineQuote", copy.timelineQuote);
+      renderTimeline(coupleVars);
+
+      // Venue & Map
+      setText("venueEyebrow", copy.venueEyebrow);
+      setText("venueTitle", copy.venueTitle);
+      setText("venueName", pick(CFG.venue.name));
+      const addrEl = document.getElementById("venueAddress");
+      if (addrEl) {
+        addrEl.innerHTML = "";
+        const l1 = document.createElement("span");
+        l1.textContent = pick(CFG.venue.addressLine1);
+        const l2 = document.createElement("span");
+        l2.textContent = pick(CFG.venue.cityLine);
+        addrEl.appendChild(l1);
+        addrEl.appendChild(document.createElement("br"));
+        addrEl.appendChild(l2);
+      }
+      setText("venueNote", copy.venueNote);
+      setText("openInMapsLabel", copy.openInMapsBtn);
+      const venueMapsBtn = document.getElementById("venueMapsBtn");
+      if (venueMapsBtn) venueMapsBtn.href = directionsUrl;
+
+      setText("mapFallbackText", copy.mapFallbackText);
+      const fbBtn = document.getElementById("venueMapFallbackBtn");
+      if (fbBtn) {
+        fbBtn.href = directionsUrl;
+        fbBtn.textContent = copy.openInMapsBtn;
+      }
+
+      // Pull quote
+      setText("pullQuoteText", copy.pullQuote);
+      setText("pullQuoteAttr", "— " + copy.pullQuoteAttribution);
+
+      // Actions (Get Directions & Share)
+      setText("actionsEyebrow", copy.actionsEyebrow);
+      setText("actionsTitle", copy.actionsTitle);
+      setText("actionsDirectionsLabel", copy.directionsBtn);
+      setText("shareLabel", copy.shareBtn);
+      const actionsDirBtn = document.getElementById("actionsDirectionsBtn");
+      if (actionsDirBtn) actionsDirBtn.href = directionsUrl;
+
+      // Footer
+      setText("footerMonogramText", CFG.couple.monogram);
+      setText("footerEasterHint", copy.footerEasterHint);
+      setText("footerHashtag", CFG.couple.hashtag);
+      setText("complimentsHeading", copy.complimentsHeading);
+      const compList = document.getElementById("complimentsList");
+      if (compList) {
+        compList.innerHTML = "";
+        (CFG.compliments || []).forEach(function (line) {
+          const li = document.createElement("li");
+          li.textContent = pick(line);
+          compList.appendChild(li);
+        });
+      }
+      setText("footerClosing", copy.footerClosing);
     }
-    setText("verseQuote", copy.verseQuote);
-
-    // Story section
-    setText("storyMonogram", CFG.couple.monogram);
-    setText("storyEyebrow", copy.storyEyebrow);
-    setText("storyTitle", copy.storyTitle);
-    const storyParasEl = document.getElementById("storyParagraphs");
-    if (storyParasEl) {
-      storyParasEl.innerHTML = "";
-      (copy.storyParagraphs || []).forEach(function (para) {
-        const p = document.createElement("p");
-        p.textContent = para;
-        storyParasEl.appendChild(p);
-      });
-    }
-    setText("storyQuote", copy.storyQuote);
-
-    // Countdown labels
-    setText("countdownEyebrow", copy.countdownEyebrow);
-    setText("countdownTitle", copy.countdownTitle);
-    setText("cdDaysLabel", copy.countdownLabels.days);
-    setText("cdHoursLabel", copy.countdownLabels.hours);
-    setText("cdMinutesLabel", copy.countdownLabels.minutes);
-    setText("cdSecondsLabel", copy.countdownLabels.seconds);
-    setText("countdownQuote", copy.countdownQuote);
-    updateCountdown();
-
-    // Details & Optional Ceremony block
-    setText("detailsEyebrow", copy.detailsEyebrow);
-    setText("detailsTitle", copy.detailsTitle);
-    renderCeremony();
-    setText("detailDateLabel", copy.detailsDateLabel);
-    setText("detailDateValue", pick(CFG.event.dateDisplay));
-    setText("detailTimeLabel", copy.detailsTimeLabel);
-    setText("detailTimeValue", pick(CFG.event.timeDisplay));
-    setText("detailVenueLabel", copy.detailsVenueLabel);
-    setText("detailVenueValue", pick(CFG.venue.name) + ", " + pick(CFG.venue.cityShort));
-    setText("detailDressLabel", copy.detailsDressLabel);
-    setText("detailDressValue", pick(CFG.event.dressCode));
-
-    const directionsUrl = buildDirectionsUrl();
-    const detailsDirBtn = document.getElementById("detailsDirectionsBtn");
-    if (detailsDirBtn) detailsDirBtn.href = directionsUrl;
-    setText("detailsDirectionsLabel", copy.directionsBtn);
-
-    // Timeline
-    setText("timelineEyebrow", copy.timelineEyebrow);
-    setText("timelineTitle", copy.timelineTitle);
-    setText("timelineQuote", copy.timelineQuote);
-    renderTimeline();
-
-    // Venue & Map
-    setText("venueEyebrow", copy.venueEyebrow);
-    setText("venueTitle", copy.venueTitle);
-    setText("venueName", pick(CFG.venue.name));
-    const addrEl = document.getElementById("venueAddress");
-    if (addrEl) {
-      addrEl.innerHTML = "";
-      const l1 = document.createElement("span");
-      l1.textContent = pick(CFG.venue.addressLine1);
-      const l2 = document.createElement("span");
-      l2.textContent = pick(CFG.venue.cityLine);
-      addrEl.appendChild(l1);
-      addrEl.appendChild(document.createElement("br"));
-      addrEl.appendChild(l2);
-    }
-    setText("venueNote", copy.venueNote);
-    setText("openInMapsLabel", copy.openInMapsBtn);
-    const venueMapsBtn = document.getElementById("venueMapsBtn");
-    if (venueMapsBtn) venueMapsBtn.href = directionsUrl;
-
-    setText("mapFallbackText", copy.mapFallbackText);
-    const fbBtn = document.getElementById("venueMapFallbackBtn");
-    if (fbBtn) {
-      fbBtn.href = directionsUrl;
-      fbBtn.textContent = copy.openInMapsBtn;
-    }
-
-    // Pull quote
-    setText("pullQuoteText", copy.pullQuote);
-    setText("pullQuoteAttr", "— " + copy.pullQuoteAttribution);
-
-    // Actions (Get Directions & Share)
-    setText("actionsEyebrow", copy.actionsEyebrow);
-    setText("actionsTitle", copy.actionsTitle);
-    setText("actionsDirectionsLabel", copy.directionsBtn);
-    setText("shareLabel", copy.shareBtn);
-    const actionsDirBtn = document.getElementById("actionsDirectionsBtn");
-    if (actionsDirBtn) actionsDirBtn.href = directionsUrl;
-
-    // Footer
-    setText("footerMonogramText", CFG.couple.monogram);
-    setText("footerEasterHint", copy.footerEasterHint);
-    setText("footerHashtag", CFG.couple.hashtag);
-    setText("complimentsHeading", copy.complimentsHeading);
-    const compList = document.getElementById("complimentsList");
-    if (compList) {
-      compList.innerHTML = "";
-      (CFG.compliments || []).forEach(function (line) {
-        const li = document.createElement("li");
-        li.textContent = pick(line);
-        compList.appendChild(li);
-      });
-    }
-    setText("footerClosing", copy.footerClosing);
 
     updateMusicAriaLabel();
 
@@ -405,7 +452,7 @@
     wrap.appendChild(card);
   }
 
-  function renderTimeline() {
+  function renderTimeline(coupleVars) {
     const list = document.getElementById("timelineList");
     if (!list) return;
     list.innerHTML = "";
@@ -413,7 +460,7 @@
     (CFG.timeline || []).forEach(function (item, idx) {
       const li = document.createElement("li");
       li.className = "timeline-item";
-      li.style.transitionDelay = Math.min(idx * 70, 350) + "ms";
+      li.style.transitionDelay = Math.min(idx * 85, 360) + "ms";
 
       const dot = document.createElement("span");
       dot.className = "timeline-dot";
@@ -432,7 +479,7 @@
 
       const detail = document.createElement("p");
       detail.className = "timeline-detail";
-      detail.textContent = pick(item.detail);
+      detail.textContent = formatTemplate(pick(item.detail), coupleVars || {});
 
       content.appendChild(time);
       content.appendChild(title);
@@ -535,10 +582,11 @@
       city: pick(CFG.venue.cityShort),
     };
 
+    const shareUrl = new URL(buildPageUrl("index.html"), window.location.href).href;
     const shareData = {
       title: formatTemplate(copy.shareTitle, vars),
       text: formatTemplate(copy.shareText, vars),
-      url: window.location.href,
+      url: shareUrl,
     };
 
     if (navigator.share) {
@@ -550,15 +598,15 @@
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
-        .writeText(window.location.href)
+        .writeText(shareUrl)
         .then(function () {
           showToast(copy.shareCopied);
         })
         .catch(function () {
-          fallbackCopy(window.location.href, copy.shareCopied);
+          fallbackCopy(shareUrl, copy.shareCopied);
         });
     } else {
-      fallbackCopy(window.location.href, copy.shareCopied);
+      fallbackCopy(shareUrl, copy.shareCopied);
     }
   }
 
@@ -605,6 +653,11 @@
       state.audioAvailable = true;
       btn.hidden = false;
       updateMusicAriaLabel();
+
+      if (state.page === "invitation" && safeStorageGet(window.sessionStorage, SESSION_AUTOPLAY_KEY) === "1") {
+        safeStorageSet(window.sessionStorage, SESSION_AUTOPLAY_KEY, "0");
+        tryStartMusic();
+      }
     });
 
     audio.addEventListener("error", function () {
@@ -628,7 +681,7 @@
     vibrateSoft(10);
     if (state.audio.paused) {
       state.audioMuted = false;
-      safeStorageSet(STORAGE_MUTE_KEY, "false");
+      safeStorageSet(window.localStorage, STORAGE_MUTE_KEY, "false");
       state.audio
         .play()
         .then(updateMusicAriaLabel)
@@ -636,13 +689,13 @@
     } else {
       state.audio.pause();
       state.audioMuted = true;
-      safeStorageSet(STORAGE_MUTE_KEY, "true");
+      safeStorageSet(window.localStorage, STORAGE_MUTE_KEY, "true");
       updateMusicAriaLabel();
     }
   }
 
   /* ------------------------------------------------------------------------
-   * Loader & Cover Gate
+   * Loader & Cover -> New Webpage Navigation
    * ---------------------------------------------------------------------- */
   function hideLoader() {
     const loader = document.getElementById("loader");
@@ -655,40 +708,37 @@
   }
 
   function initLoader() {
+    const loader = document.getElementById("loader");
+    if (!loader) return;
     const skipBtn = document.getElementById("skipLoaderBtn");
     if (skipBtn) {
       skipBtn.addEventListener("click", hideLoader);
     }
     const reduced = window.InviteFX && window.InviteFX.isReducedMotion();
-    window.setTimeout(hideLoader, reduced ? 280 : 1200);
+    window.setTimeout(hideLoader, reduced ? 260 : 1150);
   }
 
-  function openInvitation() {
-    if (state.isOpened) return;
-    state.isOpened = true;
+  function openInvitation(e) {
+    // Allow Ctrl/Cmd/Shift/Middle-click to open natively in a new browser tab
+    if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) {
+      return;
+    }
+    if (e) e.preventDefault();
+    if (state.isNavigating) return;
+    state.isNavigating = true;
+
     vibrateSoft(14);
+    if (!state.audioMuted) {
+      safeStorageSet(window.sessionStorage, SESSION_AUTOPLAY_KEY, "1");
+    }
 
-    const main = document.getElementById("invitationMain");
-    const footer = document.getElementById("footer");
-    if (main) main.classList.add("is-unlocked");
-    if (footer) footer.classList.add("is-unlocked");
-
-    tryStartMusic();
-
+    const targetUrl = buildPageUrl("invitation.html");
     if (window.InviteFX) {
       window.InviteFX.openCurtains(function () {
-        document.body.classList.add("is-invitation-open");
-        const blessing = document.getElementById("blessing");
-        if (blessing) {
-          blessing.scrollIntoView({
-            behavior: window.InviteFX.isReducedMotion() ? "auto" : "smooth",
-            block: "start",
-          });
-        }
-        window.InviteFX.refreshObservers();
+        window.location.href = targetUrl;
       });
     } else {
-      document.body.classList.add("is-invitation-open");
+      window.location.href = targetUrl;
     }
   }
 
@@ -701,7 +751,7 @@
       langBtn.addEventListener("click", function () {
         vibrateSoft(10);
         state.lang = state.lang === "en" ? "ta" : "en";
-        safeStorageSet(STORAGE_LANG_KEY, state.lang);
+        safeStorageSet(window.localStorage, STORAGE_LANG_KEY, state.lang);
         renderCopyAndContent();
       });
     }
@@ -752,12 +802,16 @@
     }
 
     renderCopyAndContent();
-    initMap();
+
+    if (state.page === "cover") {
+      initLoader();
+    } else {
+      initMap();
+      state.countdownTimer = window.setInterval(updateCountdown, 1000);
+    }
+
     initAudio();
     bindEvents();
-    initLoader();
-
-    state.countdownTimer = window.setInterval(updateCountdown, 1000);
   }
 
   if (document.readyState === "loading") {

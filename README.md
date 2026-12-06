@@ -6,7 +6,7 @@ A static, mobile-first, bilingual (English & Tamil) digital wedding reception in
 
 ## Features
 
-- **Zero build step**: Pure HTML, CSS, and vanilla JavaScript (`index.html`, `css/style.css`, `js/app.js`, `js/fx.js`).
+- **Zero build step**: Pure HTML, CSS, and vanilla JavaScript (`index.html` cover seal → `invitation.html` full invitation, `css/style.css`, `js/app.js`, `js/fx.js`).
 - **GitHub Pages project-site safe**: All asset paths are relative, with `.nojekyll` included.
 - **Single-file configuration**: Edit only `data/invite.config.js` (`window.INVITE`) to replace couple names, dates, venue coordinates, timeline, colors, and copy.
 - **Guest personalization**: Append `?to=Guest%20Name` (and optionally `&lang=ta`) to personalize the cover greeting.

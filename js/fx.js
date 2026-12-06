@@ -2,9 +2,10 @@
  * ============================================================================
  * VISUAL EFFECTS ENGINE (js/fx.js)
  * ============================================================================
- * Handles ambient drifting petals, scroll progress bar, parallax layers,
- * IntersectionObserver reveals, scroll-drawn timeline line, magnetic hover,
- * tap ripples, curtain reveal, and petal confetti bursts.
+ * Handles ambient drifting petals, desktop pointer flow aura, scroll progress
+ * bar, parallax layers, IntersectionObserver staggered slide reveals,
+ * scroll-drawn timeline line, magnetic hover, tap ripples, curtain reveal,
+ * and petal confetti bursts.
  * Strictly respects `prefers-reduced-motion: reduce`.
  */
 (function () {
@@ -17,11 +18,20 @@
   let particles = [];
   let confettiParticles = [];
   let rafId = null;
+  let pointerRafId = null;
   let canvas = null;
   let ctx = null;
   let width = 0;
   let height = 0;
   let revealObserver = null;
+
+  const pointerState = {
+    active: false,
+    targetX: 0,
+    targetY: 0,
+    currX: 0,
+    currY: 0,
+  };
 
   function syncMotionAttribute() {
     prefersReduced = motionQuery.matches;
@@ -40,10 +50,10 @@
    * Ambient Petals & Confetti Canvas
    * ---------------------------------------------------------------------- */
   const PETAL_COLORS = [
-    "rgba(231, 202, 126, 0.55)", // Antique gold
-    "rgba(217, 107, 39, 0.42)",  // Saffron marigold
-    "rgba(251, 246, 236, 0.52)", // Jasmine ivory
-    "rgba(182, 72, 92, 0.36)",   // Rose maroon
+    "rgba(231, 202, 126, 0.55)",
+    "rgba(217, 107, 39, 0.42)",
+    "rgba(251, 246, 236, 0.52)",
+    "rgba(182, 72, 92, 0.36)",
   ];
 
   function createPetal(randomY) {
@@ -112,7 +122,6 @@
 
     ctx.clearRect(0, 0, width, height);
 
-    // Gentle ambient drifting petals
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       p.swayPhase += p.swaySpeed;
@@ -126,12 +135,11 @@
       drawPetalShape(p);
     }
 
-    // Active confetti bursts (RSVP & Easter egg)
     for (let i = confettiParticles.length - 1; i >= 0; i--) {
       const c = confettiParticles[i];
       c.x += c.vx;
       c.y += c.vy;
-      c.vy += 0.14; // gravity
+      c.vy += 0.14;
       c.vx *= 0.99;
       c.rot += c.vRot;
       c.life -= 1;
@@ -187,6 +195,50 @@
   }
 
   /* ------------------------------------------------------------------------
+   * Desktop Pointer Flow Aura
+   * ---------------------------------------------------------------------- */
+  function initPointerAura() {
+    const aura = document.getElementById("pointerAura");
+    if (!aura || touchQuery.matches || prefersReduced) return;
+
+    function tickAura() {
+      if (prefersReduced || document.hidden || !pointerState.active) {
+        pointerRafId = null;
+        return;
+      }
+      pointerState.currX += (pointerState.targetX - pointerState.currX) * 0.16;
+      pointerState.currY += (pointerState.targetY - pointerState.currY) * 0.16;
+      aura.style.transform =
+        "translate3d(" + pointerState.currX.toFixed(1) + "px, " + pointerState.currY.toFixed(1) + "px, 0)";
+      pointerRafId = window.requestAnimationFrame(tickAura);
+    }
+
+    document.addEventListener(
+      "pointermove",
+      function (e) {
+        if (prefersReduced || e.pointerType === "touch") return;
+        pointerState.targetX = e.clientX;
+        pointerState.targetY = e.clientY;
+        if (!pointerState.active) {
+          pointerState.active = true;
+          pointerState.currX = e.clientX;
+          pointerState.currY = e.clientY;
+          aura.classList.add("is-visible");
+        }
+        if (pointerRafId === null) {
+          pointerRafId = window.requestAnimationFrame(tickAura);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerleave", function () {
+      pointerState.active = false;
+      aura.classList.remove("is-visible");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
    * Scroll Storytelling: Progress Bar, Parallax, Timeline Draw & Reveals
    * ---------------------------------------------------------------------- */
   let scrollTicking = false;
@@ -204,7 +256,6 @@
     }
 
     if (!prefersReduced) {
-      // Subtle parallax layers
       const parallaxNodes = document.querySelectorAll("[data-parallax]");
       for (let i = 0; i < parallaxNodes.length; i++) {
         const el = parallaxNodes[i];
@@ -215,7 +266,6 @@
       }
     }
 
-    // Timeline vertical line draw progress
     const track = document.getElementById("timelineTrack");
     const lineFill = document.getElementById("timelineLineFill");
     if (track && lineFill) {
@@ -239,14 +289,25 @@
   }
 
   function revealAllImmediately() {
-    const nodes = document.querySelectorAll(".reveal, .timeline-item");
+    const nodes = document.querySelectorAll(".reveal, .reveal-child, .reveal-stagger, .timeline-item");
     for (let i = 0; i < nodes.length; i++) {
       nodes[i].classList.add("is-visible");
     }
   }
 
+  function applyStaggerDelays() {
+    const groups = document.querySelectorAll(".countdown-grid, .details-grid");
+    for (let g = 0; g < groups.length; g++) {
+      const items = groups[g].querySelectorAll(".reveal-stagger");
+      for (let i = 0; i < items.length; i++) {
+        items[i].style.transitionDelay = Math.min(i * 90, 360) + "ms";
+      }
+    }
+  }
+
   function initRevealObserver() {
-    const targets = document.querySelectorAll(".reveal, .timeline-item");
+    applyStaggerDelays();
+    const targets = document.querySelectorAll(".reveal, .reveal-child, .reveal-stagger, .timeline-item");
     if (prefersReduced || !("IntersectionObserver" in window)) {
       revealAllImmediately();
       return;
@@ -265,7 +326,7 @@
           }
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -4% 0px" }
     );
 
     for (let i = 0; i < targets.length; i++) {
@@ -298,10 +359,9 @@
       }
     }
 
-    // Tap ripple on buttons
     document.addEventListener("pointerdown", function (e) {
       if (prefersReduced) return;
-      const target = e.target.closest(".btn-primary, .btn-secondary, .btn-outline, .rsvp-chip");
+      const target = e.target.closest(".btn-primary, .btn-secondary, .btn-outline");
       if (!target) return;
       const rect = target.getBoundingClientRect();
       const ripple = document.createElement("span");
@@ -316,7 +376,7 @@
   }
 
   /* ------------------------------------------------------------------------
-   * Curtain Open Reveal
+   * Curtain Open Reveal (Before Navigating to invitation.html)
    * ---------------------------------------------------------------------- */
   function openCurtains(callback) {
     const cover = document.getElementById("coverGate");
@@ -326,11 +386,9 @@
     }
 
     cover.classList.add("is-opening");
-    const delay = prefersReduced ? 120 : 880;
+    const delay = prefersReduced ? 120 : 680;
     window.setTimeout(function () {
-      cover.classList.add("is-opened");
       if (callback) callback();
-      updateScrollEffects();
     }, delay);
   }
 
@@ -345,6 +403,7 @@
     }
 
     syncMotionAttribute();
+    initPointerAura();
     initRevealObserver();
     initMicroInteractions();
     updateScrollEffects();
