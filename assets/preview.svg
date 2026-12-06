@@ -36,11 +36,11 @@
     <path d="M-24 14 Q0 28 24 14 Z" fill="url(#pgold)"/>
   </g>
   <!-- Typography -->
-  <text x="600" y="210" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="8">WEDDING RECEPTION INVITATION</text>
-  <text x="600" y="305" text-anchor="middle" fill="#FBF6EC" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="600">Aravind  &amp;  Keerthana</text>
+  <text x="600" y="210" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="8">WEDDING INVITATION</text>
+  <text x="600" y="305" text-anchor="middle" fill="#FBF6EC" font-family="Georgia, 'Times New Roman', serif" font-size="68" font-weight="600">Vijaykrishna  &amp;  Elakkiyadharani</text>
   <line x1="420" y1="342" x2="780" y2="342" stroke="#C9A24D" stroke-width="1.4" opacity="0.8"/>
   <circle cx="600" cy="342" r="5" fill="#D96B27"/>
-  <text x="600" y="405" text-anchor="middle" fill="#F3E8D3" font-family="Georgia, 'Times New Roman', serif" font-size="30">Sunday, 14 March 2027  •  6:30 PM IST</text>
-  <text x="600" y="456" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="24">Sri Lakshmi Kalyana Mandapam, Madurai</text>
-  <text x="600" y="532" text-anchor="middle" fill="#FBF6EC" opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="3">#AravindWedsKeerthana</text>
+  <text x="600" y="405" text-anchor="middle" fill="#F3E8D3" font-family="Georgia, 'Times New Roman', serif" font-size="30">$EVENT_DATE  •  $START_TIME</text>
+  <text x="600" y="456" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="24">$VENUE_NAME, $CITY</text>
+  <text x="600" y="532" text-anchor="middle" fill="#FBF6EC" opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="3">$HASHTAG</text>
 </svg>

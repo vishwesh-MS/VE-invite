@@ -500,8 +500,10 @@ a {
 
 .cover-names__groom,
 .cover-names__bride {
-  font-size: clamp(2.55rem, 9vw, 4.4rem);
-  letter-spacing: 0.02em;
+  font-size: clamp(1.9rem, 7.8vw, 4.1rem);
+  letter-spacing: 0.015em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .cover-names__weds {

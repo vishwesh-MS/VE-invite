@@ -119,13 +119,31 @@
     });
   }
 
+  function hasCoordinates() {
+    return (
+      CFG.venue.lat !== null &&
+      CFG.venue.lat !== "" &&
+      CFG.venue.lng !== null &&
+      CFG.venue.lng !== "" &&
+      Number.isFinite(Number(CFG.venue.lat)) &&
+      Number.isFinite(Number(CFG.venue.lng))
+    );
+  }
+
   function buildDirectionsUrl() {
-    const lat = Number(CFG.venue.lat);
-    const lng = Number(CFG.venue.lng);
-    return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(lat + "," + lng);
+    if (CFG.venue.mapsUrl) {
+      return CFG.venue.mapsUrl;
+    }
+    if (hasCoordinates()) {
+      const lat = Number(CFG.venue.lat);
+      const lng = Number(CFG.venue.lng);
+      return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(lat + "," + lng);
+    }
+    return "#venue";
   }
 
   function buildMapEmbedUrl() {
+    if (!hasCoordinates()) return "";
     const lat = Number(CFG.venue.lat);
     const lng = Number(CFG.venue.lng);
     const zoom = Number(CFG.venue.mapZoom) || 15;
@@ -505,10 +523,18 @@
     if (!grid || !statusEl) return;
 
     const now = Date.now();
-    const startMs = Date.parse(CFG.event.startIso);
-    const endMs = Date.parse(CFG.event.endIso);
+    const startMs = CFG.event.startIso ? Date.parse(CFG.event.startIso) : NaN;
+    const endMs = CFG.event.endIso ? Date.parse(CFG.event.endIso) : NaN;
 
-    if (Number.isNaN(startMs)) return;
+    if (Number.isNaN(startMs)) {
+      grid.hidden = false;
+      statusEl.hidden = true;
+      setText("cdDays", "$DD");
+      setText("cdHours", "$HH");
+      setText("cdMinutes", "$MM");
+      setText("cdSeconds", "$SS");
+      return;
+    }
 
     if (now < startMs) {
       grid.hidden = false;
@@ -545,13 +571,14 @@
     const fallback = document.getElementById("venueMapFallback");
     if (!iframe || !fallback) return;
 
-    if (navigator.onLine === false) {
+    const embedUrl = buildMapEmbedUrl();
+    if (!embedUrl || navigator.onLine === false) {
       iframe.hidden = true;
       fallback.hidden = false;
       return;
     }
 
-    iframe.src = buildMapEmbedUrl();
+    iframe.src = embedUrl;
     iframe.addEventListener("error", function () {
       iframe.hidden = true;
       fallback.hidden = false;
