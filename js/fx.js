@@ -17,6 +17,7 @@
   let prefersReduced = motionQuery.matches;
   let particles = [];
   let confettiParticles = [];
+  let pointerParticles = [];
   let rafId = null;
   let pointerRafId = null;
   let canvas = null;
@@ -24,6 +25,9 @@
   let width = 0;
   let height = 0;
   let revealObserver = null;
+  let lastTrailTime = 0;
+  let lastTrailX = -999;
+  let lastTrailY = -999;
 
   const pointerState = {
     active: false,
@@ -101,6 +105,24 @@
     }
   }
 
+  const SPARKLE_COLORS = [
+    "rgba(231, 202, 126, 0.92)",
+    "rgba(255, 247, 223, 0.9)",
+    "rgba(243, 154, 74, 0.86)",
+  ];
+
+  const HEART_COLORS = [
+    "rgba(217, 107, 39, 0.78)",
+    "rgba(182, 56, 82, 0.78)",
+    "rgba(231, 202, 126, 0.84)",
+  ];
+
+  const FLOWER_COLORS = [
+    "rgba(251, 246, 236, 0.88)",
+    "rgba(231, 202, 126, 0.85)",
+    "rgba(243, 154, 74, 0.82)",
+  ];
+
   function drawPetalShape(p) {
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -112,6 +134,90 @@
     ctx.bezierCurveTo(-p.size * 0.65, p.size * 0.7, -p.size * 0.75, -p.size * 0.4, 0, -p.size);
     ctx.fill();
     ctx.restore();
+  }
+
+  function drawHeartShape(p) {
+    const s = p.size;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.moveTo(0, s * 0.35);
+    ctx.bezierCurveTo(s * 0.55, -s * 0.35, s * 1.1, s * 0.25, 0, s);
+    ctx.bezierCurveTo(-s * 1.1, s * 0.25, -s * 0.55, -s * 0.35, 0, s * 0.35);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFlowerShape(p) {
+    const r = p.size;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    for (let k = 0; k < 5; k++) {
+      ctx.rotate((Math.PI * 2) / 5);
+      ctx.beginPath();
+      ctx.ellipse(0, -r * 0.55, r * 0.34, r * 0.55, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = "rgba(217, 107, 39, 0.9)";
+    ctx.beginPath();
+    ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSparkleShape(p) {
+    const r = p.size * (0.7 + 0.3 * Math.sin(p.twinkle));
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.moveTo(0, -r);
+    ctx.quadraticCurveTo(r * 0.16, -r * 0.16, r, 0);
+    ctx.quadraticCurveTo(r * 0.16, r * 0.16, 0, r);
+    ctx.quadraticCurveTo(-r * 0.16, r * 0.16, -r, 0);
+    ctx.quadraticCurveTo(-r * 0.16, -r * 0.16, 0, -r);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTrailParticle(p) {
+    if (p.kind === "heart") drawHeartShape(p);
+    else if (p.kind === "flower") drawFlowerShape(p);
+    else drawSparkleShape(p);
+  }
+
+  function spawnPointerParticle(x, y, boost) {
+    if (prefersReduced || !ctx) return;
+    if (pointerParticles.length > 95) {
+      pointerParticles.splice(0, pointerParticles.length - 95);
+    }
+    const roll = Math.random();
+    const kind = roll < 0.34 ? "flower" : roll < 0.64 ? "heart" : "glitter";
+    const colorPool =
+      kind === "flower" ? FLOWER_COLORS : kind === "heart" ? HEART_COLORS : SPARKLE_COLORS;
+
+    pointerParticles.push({
+      kind: kind,
+      x: x + (Math.random() - 0.5) * (boost ? 22 : 10),
+      y: y + (Math.random() - 0.5) * (boost ? 14 : 8),
+      size: kind === "glitter" ? 3.5 + Math.random() * 4.5 : 4.5 + Math.random() * 4.2,
+      vx: (Math.random() - 0.5) * (boost ? 1.8 : 0.9),
+      vy: 0.75 + Math.random() * (boost ? 1.6 : 1.1),
+      sway: Math.random() * Math.PI * 2,
+      swaySpeed: 0.05 + Math.random() * 0.05,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.07,
+      twinkle: Math.random() * Math.PI * 2,
+      color: colorPool[Math.floor(Math.random() * colorPool.length)],
+      life: 54 + Math.random() * 34,
+      maxLife: 88,
+    });
+    startAmbientLoop();
   }
 
   function tickCanvas() {
@@ -152,6 +258,27 @@
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, c.life / 40));
       drawPetalShape(c);
+      ctx.restore();
+    }
+
+    for (let i = pointerParticles.length - 1; i >= 0; i--) {
+      const tp = pointerParticles[i];
+      tp.sway += tp.swaySpeed;
+      tp.twinkle += 0.22;
+      tp.x += tp.vx + Math.sin(tp.sway) * 0.35;
+      tp.y += tp.vy;
+      tp.vy += 0.024;
+      tp.rot += tp.vRot;
+      tp.life -= 1;
+
+      if (tp.life <= 0 || tp.y > height + 24) {
+        pointerParticles.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, tp.life / 28));
+      drawTrailParticle(tp);
       ctx.restore();
     }
 
@@ -227,6 +354,42 @@
         }
         if (pointerRafId === null) {
           pointerRafId = window.requestAnimationFrame(tickAura);
+        }
+
+        const now = performance.now();
+        const dist = Math.hypot(e.clientX - lastTrailX, e.clientY - lastTrailY);
+        if (now - lastTrailTime > 32 && dist > 9) {
+          lastTrailTime = now;
+          lastTrailX = e.clientX;
+          lastTrailY = e.clientY;
+          const onInteractive = Boolean(
+            e.target &&
+              e.target.closest &&
+              e.target.closest(".btn-primary, .btn-secondary, .btn-outline, .detail-card, .timeline-card, .footer-monogram, .pill-control")
+          );
+          spawnPointerParticle(e.clientX, e.clientY, onInteractive);
+          if (onInteractive && Math.random() < 0.65) {
+            spawnPointerParticle(e.clientX, e.clientY, true);
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "pointerover",
+      function (e) {
+        if (prefersReduced || e.pointerType === "touch") return;
+        const target =
+          e.target &&
+          e.target.closest &&
+          e.target.closest(".btn-primary, .btn-secondary, .btn-outline, .detail-card, .timeline-card, .footer-monogram");
+        if (!target || (e.relatedTarget && target.contains(e.relatedTarget))) return;
+        const rect = target.getBoundingClientRect();
+        const cx = e.clientX || rect.left + rect.width * 0.5;
+        const cy = e.clientY || rect.top + rect.height * 0.5;
+        for (let i = 0; i < 6; i++) {
+          spawnPointerParticle(cx, cy, true);
         }
       },
       { passive: true }
