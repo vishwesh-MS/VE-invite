@@ -291,9 +291,6 @@
       setText("openInviteLabel", copy.openInviteBtn);
       setText("openInviteSub", copy.openInviteSub);
     } else {
-      // Scroll hint
-      setText("scrollHintLabel", copy.scrollHint);
-
       // Blessing & Parents
       setText("blessingQuote", copy.blessingQuote);
       setText("blessingPrefix", copy.blessingPrefix);

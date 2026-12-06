@@ -322,14 +322,14 @@
   }
 
   /* ------------------------------------------------------------------------
-   * Desktop Pointer Flow Aura
+   * Desktop Pointer Aura + Mobile Touch & Pointer Particle Trails
    * ---------------------------------------------------------------------- */
-  function initPointerAura() {
+  function initPointerEffects() {
     const aura = document.getElementById("pointerAura");
-    if (!aura || touchQuery.matches || prefersReduced) return;
+    const allowAura = Boolean(aura && !touchQuery.matches && !prefersReduced);
 
     function tickAura() {
-      if (prefersReduced || document.hidden || !pointerState.active) {
+      if (!allowAura || prefersReduced || document.hidden || !pointerState.active) {
         pointerRafId = null;
         return;
       }
@@ -340,37 +340,67 @@
       pointerRafId = window.requestAnimationFrame(tickAura);
     }
 
+    function emitTrail(x, y, targetEl) {
+      if (prefersReduced) return;
+      const now = performance.now();
+      const dist = Math.hypot(x - lastTrailX, y - lastTrailY);
+      if (now - lastTrailTime > 28 && dist > 8) {
+        lastTrailTime = now;
+        lastTrailX = x;
+        lastTrailY = y;
+        const onInteractive = Boolean(
+          targetEl &&
+            targetEl.closest &&
+            targetEl.closest(".btn-primary, .btn-secondary, .btn-outline, .detail-card, .timeline-card, .footer-monogram, .pill-control")
+        );
+        spawnPointerParticle(x, y, onInteractive);
+        if (onInteractive && Math.random() < 0.65) {
+          spawnPointerParticle(x, y, true);
+        }
+      }
+    }
+
     document.addEventListener(
       "pointermove",
       function (e) {
-        if (prefersReduced || e.pointerType === "touch") return;
-        pointerState.targetX = e.clientX;
-        pointerState.targetY = e.clientY;
-        if (!pointerState.active) {
-          pointerState.active = true;
-          pointerState.currX = e.clientX;
-          pointerState.currY = e.clientY;
-          aura.classList.add("is-visible");
-        }
-        if (pointerRafId === null) {
-          pointerRafId = window.requestAnimationFrame(tickAura);
-        }
-
-        const now = performance.now();
-        const dist = Math.hypot(e.clientX - lastTrailX, e.clientY - lastTrailY);
-        if (now - lastTrailTime > 32 && dist > 9) {
-          lastTrailTime = now;
-          lastTrailX = e.clientX;
-          lastTrailY = e.clientY;
-          const onInteractive = Boolean(
-            e.target &&
-              e.target.closest &&
-              e.target.closest(".btn-primary, .btn-secondary, .btn-outline, .detail-card, .timeline-card, .footer-monogram, .pill-control")
-          );
-          spawnPointerParticle(e.clientX, e.clientY, onInteractive);
-          if (onInteractive && Math.random() < 0.65) {
-            spawnPointerParticle(e.clientX, e.clientY, true);
+        if (prefersReduced) return;
+        if (allowAura && e.pointerType !== "touch") {
+          pointerState.targetX = e.clientX;
+          pointerState.targetY = e.clientY;
+          if (!pointerState.active) {
+            pointerState.active = true;
+            pointerState.currX = e.clientX;
+            pointerState.currY = e.clientY;
+            aura.classList.add("is-visible");
           }
+          if (pointerRafId === null) {
+            pointerRafId = window.requestAnimationFrame(tickAura);
+          }
+        }
+        emitTrail(e.clientX, e.clientY, e.target);
+      },
+      { passive: true }
+    );
+
+    // Ensure touch scrolling & swipes on mobile browsers also emit falling flowers/hearts/glitter
+    document.addEventListener(
+      "touchmove",
+      function (e) {
+        if (prefersReduced || !e.touches || !e.touches.length) return;
+        const t = e.touches[0];
+        emitTrail(t.clientX, t.clientY, e.target);
+      },
+      { passive: true }
+    );
+
+    // Touch tap burst anywhere on mobile (and subtle click sparkle on desktop)
+    document.addEventListener(
+      "pointerdown",
+      function (e) {
+        if (prefersReduced) return;
+        const burstCount = e.pointerType === "touch" ? 9 : 5;
+        for (let i = 0; i < burstCount; i++) {
+          spawnPointerParticle(e.clientX, e.clientY, true);
         }
       },
       { passive: true }
@@ -395,10 +425,12 @@
       { passive: true }
     );
 
-    document.addEventListener("pointerleave", function () {
-      pointerState.active = false;
-      aura.classList.remove("is-visible");
-    });
+    if (allowAura) {
+      document.addEventListener("pointerleave", function () {
+        pointerState.active = false;
+        aura.classList.remove("is-visible");
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -566,7 +598,7 @@
     }
 
     syncMotionAttribute();
-    initPointerAura();
+    initPointerEffects();
     initRevealObserver();
     initMicroInteractions();
     updateScrollEffects();

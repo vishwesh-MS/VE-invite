@@ -591,7 +591,7 @@ html[lang="ta"] .cover-names__weds {
   }
 }
 
-/* Dedicated Page Entrance & Scroll-Flow Pointer Guide */
+/* Dedicated Page Entrance */
 .page-reveal-enter {
   animation: pageFadeRise 0.75s var(--ease-ceremony) both;
 }
@@ -609,61 +609,6 @@ html[lang="ta"] .cover-names__weds {
 
 .section--top-padded {
   padding-top: clamp(4.75rem, 10vw, 6.5rem);
-}
-
-.scroll-guide {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  margin-top: 2.1rem;
-  text-decoration: none;
-  color: var(--color-gold-aa-ivory);
-}
-
-.scroll-guide__label {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.scroll-guide__track {
-  position: relative;
-  width: 22px;
-  height: 36px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(143, 109, 38, 0.55);
-}
-
-.scroll-guide__dot {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 4px;
-  height: 7px;
-  margin-left: -2px;
-  border-radius: 999px;
-  background: var(--color-saffron);
-  animation: scrollPointerDot 1.8s var(--ease-ceremony) infinite;
-}
-
-@keyframes scrollPointerDot {
-  0% {
-    opacity: 0;
-    transform: translateY(0);
-  }
-  30% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-    transform: translateY(15px);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(17px);
-  }
 }
 
 /* Main Gate Visibility Control */
@@ -1522,8 +1467,7 @@ html[lang="ta"] .cover-names__weds {
   .cover-card--enter,
   .btn-open-invite,
   .arrow-glide,
-  .page-reveal-enter,
-  .scroll-guide__dot {
+  .page-reveal-enter {
     animation: none !important;
   }
 
@@ -1578,7 +1522,6 @@ html[data-motion="reduced"] .pointer-aura {
   .pointer-aura,
   .floating-nav-left,
   .floating-controls,
-  .scroll-guide,
   .loader,
   .curtain,
   .cover-actions,
