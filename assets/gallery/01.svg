@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="t1">
+  <title id="t1">Sacred Kolam Threshold</title>
+  <defs>
+    <radialGradient id="bg1" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#6A1B2E"/>
+      <stop offset="100%" stop-color="#2D0710"/>
+    </radialGradient>
+    <linearGradient id="gold1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7CA7E"/>
+      <stop offset="50%" stop-color="#C9A24D"/>
+      <stop offset="100%" stop-color="#9A762B"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg1)"/>
+  <rect x="24" y="24" width="592" height="432" rx="18" fill="none" stroke="url(#gold1)" stroke-width="1.5" opacity="0.7"/>
+  <rect x="34" y="34" width="572" height="412" rx="12" fill="none" stroke="url(#gold1)" stroke-width="0.75" stroke-dasharray="6 6" opacity="0.5"/>
+  <!-- Corner paisley-lotus accents -->
+  <g stroke="url(#gold1)" fill="none" stroke-width="1.5" opacity="0.75">
+    <path d="M46 84 C46 56, 56 46, 84 46 M46 66 C58 66, 66 58, 66 46"/>
+    <path d="M594 84 C594 56, 584 46, 556 46 M594 66 C582 66, 574 58, 574 46"/>
+    <path d="M46 396 C46 424, 56 434, 84 434 M46 414 C58 414, 66 422, 66 434"/>
+    <path d="M594 396 C594 424, 584 434, 556 434 M594 414 C582 414, 574 422, 574 434"/>
+  </g>
+  <!-- Central Kolam Mandala -->
+  <g transform="translate(320,240)">
+    <circle r="154" fill="none" stroke="url(#gold1)" stroke-width="1" opacity="0.35"/>
+    <circle r="134" fill="none" stroke="#FBF6EC" stroke-width="1.2" stroke-dasharray="3 7" opacity="0.5"/>
+    <!-- 8-petal lotus ring -->
+    <g stroke="#FBF6EC" stroke-width="2" fill="rgba(201,162,77,0.08)">
+      <path d="M0 -132 C28 -96, 28 -46, 0 0 C-28 -46, -28 -96, 0 -132 Z"/>
+      <path d="M0 132 C28 96, 28 46, 0 0 C-28 46, -28 96, 0 132 Z"/>
+      <path d="M132 0 C96 28, 46 28, 0 0 C46 -28, 96 -28, 132 0 Z"/>
+      <path d="M-132 0 C-96 28, -46 28, 0 0 C-46 -28, -96 -28, -132 0 Z"/>
+      <g transform="rotate(45)">
+        <path d="M0 -132 C28 -96, 28 -46, 0 0 C-28 -46, -28 -96, 0 -132 Z"/>
+        <path d="M0 132 C28 96, 28 46, 0 0 C-28 46, -28 96, 0 132 Z"/>
+        <path d="M132 0 C96 28, 46 28, 0 0 C46 -28, 96 -28, 132 0 Z"/>
+        <path d="M-132 0 C-96 28, -46 28, 0 0 C-46 -28, -96 -28, -132 0 Z"/>
+      </g>
+    </g>
+    <!-- Interlaced Sikku Kolam Square -->
+    <rect x="-74" y="-74" width="148" height="148" rx="22" fill="none" stroke="url(#gold1)" stroke-width="2.2"/>
+    <rect x="-74" y="-74" width="148" height="148" rx="22" transform="rotate(45)" fill="none" stroke="url(#gold1)" stroke-width="2.2"/>
+    <!-- Pulli dots -->
+    <g fill="#FBF6EC">
+      <circle cx="0" cy="-102" r="3.5"/><circle cx="0" cy="102" r="3.5"/>
+      <circle cx="-102" cy="0" r="3.5"/><circle cx="102" cy="0" r="3.5"/>
+      <circle cx="72" cy="-72" r="3.5"/><circle cx="-72" cy="-72" r="3.5"/>
+      <circle cx="72" cy="72" r="3.5"/><circle cx="-72" cy="72" r="3.5"/>
+    </g>
+    <circle r="32" fill="#4A0E1C" stroke="url(#gold1)" stroke-width="2.2"/>
+    <circle r="18" fill="none" stroke="#FBF6EC" stroke-width="1.4" opacity="0.85"/>
+    <circle r="6" fill="#D96B27"/>
+  </g>
+</svg>

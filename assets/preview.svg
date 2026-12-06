@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="pt">
+  <title id="pt">Wedding Reception Invitation Preview</title>
+  <defs>
+    <radialGradient id="pbg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#6B192C"/>
+      <stop offset="55%" stop-color="#4A0E1C"/>
+      <stop offset="100%" stop-color="#26050D"/>
+    </radialGradient>
+    <linearGradient id="pgold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2D78C"/>
+      <stop offset="50%" stop-color="#C9A24D"/>
+      <stop offset="100%" stop-color="#8F6A20"/>
+    </linearGradient>
+    <radialGradient id="pglow" cx="50%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#E7CA7E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E7CA7E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#pbg)"/>
+  <rect width="1200" height="630" fill="url(#pglow)"/>
+  <!-- Outer Double Ornamental Frame -->
+  <rect x="34" y="34" width="1132" height="562" rx="22" fill="none" stroke="url(#pgold)" stroke-width="2"/>
+  <rect x="48" y="48" width="1104" height="534" rx="14" fill="none" stroke="url(#pgold)" stroke-width="1" stroke-dasharray="6 6" opacity="0.65"/>
+  <!-- Corner Temple Flourishes -->
+  <g stroke="url(#pgold)" fill="none" stroke-width="2" opacity="0.85">
+    <path d="M64 114 C64 78, 78 64, 114 64"/>
+    <path d="M1136 114 C1136 78, 1122 64, 1086 64"/>
+    <path d="M64 516 C64 552, 78 566, 114 566"/>
+    <path d="M1136 516 C1136 552, 1122 566, 1086 566"/>
+  </g>
+  <!-- Top Diya Crest -->
+  <g transform="translate(600, 126)">
+    <circle r="42" fill="none" stroke="url(#pgold)" stroke-width="1.2" opacity="0.5"/>
+    <path d="M0 -24 C10 -8, 10 4, 0 14 C-10 4, -10 -8, 0 -24 Z" fill="#E8812D"/>
+    <path d="M0 -18 C5 -8, 5 0, 0 8 C-5 0, -5 -8, 0 -18 Z" fill="#FBF6EC"/>
+    <path d="M-24 14 Q0 28 24 14 Z" fill="url(#pgold)"/>
+  </g>
+  <!-- Typography -->
+  <text x="600" y="210" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="8">WEDDING RECEPTION INVITATION</text>
+  <text x="600" y="305" text-anchor="middle" fill="#FBF6EC" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="600">Aravind  &amp;  Keerthana</text>
+  <line x1="420" y1="342" x2="780" y2="342" stroke="#C9A24D" stroke-width="1.4" opacity="0.8"/>
+  <circle cx="600" cy="342" r="5" fill="#D96B27"/>
+  <text x="600" y="405" text-anchor="middle" fill="#F3E8D3" font-family="Georgia, 'Times New Roman', serif" font-size="30">Sunday, 14 March 2027  •  6:30 PM IST</text>
+  <text x="600" y="456" text-anchor="middle" fill="#E7CA7E" font-family="Georgia, 'Times New Roman', serif" font-size="24">Sri Lakshmi Kalyana Mandapam, Madurai</text>
+  <text x="600" y="532" text-anchor="middle" fill="#FBF6EC" opacity="0.78" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="3">#AravindWedsKeerthana</text>
+</svg>

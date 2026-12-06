@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="t5">
+  <title id="t5">Lotus Pond Serenity</title>
+  <defs>
+    <radialGradient id="bg5" cx="50%" cy="62%" r="70%">
+      <stop offset="0%" stop-color="#691A2D"/>
+      <stop offset="100%" stop-color="#29060E"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg5)"/>
+  <rect x="24" y="24" width="592" height="432" rx="18" fill="none" stroke="#C9A24D" stroke-width="1.5" opacity="0.65"/>
+  <!-- Concentric water ripples -->
+  <g fill="none" stroke="#C9A24D" opacity="0.4">
+    <ellipse cx="235" cy="316" rx="115" ry="26" stroke-width="1.2"/>
+    <ellipse cx="235" cy="316" rx="165" ry="38" stroke-width="0.9"/>
+    <ellipse cx="405" cy="282" rx="105" ry="24" stroke-width="1.2"/>
+    <ellipse cx="405" cy="282" rx="152" ry="34" stroke-width="0.9"/>
+  </g>
+  <!-- Lily pads -->
+  <path d="M136 322 A74 22 0 1 1 280 318 L210 320 Z" fill="#3B0B17" stroke="#C9A24D" stroke-width="1.3"/>
+  <path d="M342 288 A66 18 0 1 1 470 284 L408 286 Z" fill="#3B0B17" stroke="#C9A24D" stroke-width="1.3"/>
+  <!-- Left Lotus -->
+  <g transform="translate(235,286)">
+    <path d="M0 -88 C24 -52, 24 -16, 0 0 C-24 -16, -24 -52, 0 -88 Z" fill="#FBF6EC"/>
+    <path d="M-12 -4 C-42 -26, -54 -56, -44 -72 C-24 -56, -12 -32, -12 -4 Z" fill="#F3E8D3" stroke="#C9A24D" stroke-width="1"/>
+    <path d="M12 -4 C42 -26, 54 -56, 44 -72 C24 -56, 12 -32, 12 -4 Z" fill="#F3E8D3" stroke="#C9A24D" stroke-width="1"/>
+    <path d="M-22 2 C-62 -8, -80 -30, -72 -44 C-48 -36, -28 -18, -22 2 Z" fill="#D96B27" opacity="0.88"/>
+    <path d="M22 2 C62 -8, 80 -30, 72 -44 C48 -36, 28 -18, 22 2 Z" fill="#D96B27" opacity="0.88"/>
+    <circle cx="0" cy="-16" r="8" fill="#E7CA7E"/>
+  </g>
+  <!-- Right Lotus -->
+  <g transform="translate(405,254) scale(0.84)">
+    <path d="M0 -88 C24 -52, 24 -16, 0 0 C-24 -16, -24 -52, 0 -88 Z" fill="#FBF6EC"/>
+    <path d="M-12 -4 C-42 -26, -54 -56, -44 -72 C-24 -56, -12 -32, -12 -4 Z" fill="#F3E8D3" stroke="#C9A24D" stroke-width="1"/>
+    <path d="M12 -4 C42 -26, 54 -56, 44 -72 C24 -56, 12 -32, 12 -4 Z" fill="#F3E8D3" stroke="#C9A24D" stroke-width="1"/>
+    <path d="M-22 2 C-62 -8, -80 -30, -72 -44 C-48 -36, -28 -18, -22 2 Z" fill="#D96B27" opacity="0.88"/>
+    <path d="M22 2 C62 -8, 80 -30, 72 -44 C48 -36, 28 -18, 22 2 Z" fill="#D96B27" opacity="0.88"/>
+    <circle cx="0" cy="-16" r="8" fill="#E7CA7E"/>
+  </g>
+</svg>
