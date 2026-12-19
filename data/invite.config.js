@@ -141,6 +141,13 @@ window.INVITE = {
     },
   },
 
+  compliments: [
+    {
+      en: "Friends & Relatives",
+      ta: "உற்றார், உறவினர் & நண்பர்கள்",
+    },
+  ],
+
   copy: {
     en: {
       langLabel: "தமிழ்",
