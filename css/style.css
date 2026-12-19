@@ -351,6 +351,14 @@ a {
   padding: 1.5rem;
 }
 
+.loader__crest-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 148px;
+  height: 148px;
+}
+
 .loader__crest {
   width: 148px;
   height: 148px;
@@ -370,12 +378,14 @@ a {
 
 .loader__monogram {
   position: absolute;
-  top: 72px;
-  transform: translateY(-50%);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--color-ivory);
 }
 
