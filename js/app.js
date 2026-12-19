@@ -3,8 +3,8 @@
  * INVITATION APPLICATION CONTROLLER (js/app.js)
  * ============================================================================
  * Supports both pages:
- *   - index.html (data-page="cover"): loader, personalization, curtain transition
- *     to invitation.html
+ *   - index.html (data-page="cover"): loader, personalization, theme switcher,
+ *     curtain transition to invitation.html
  *   - invitation.html (data-page="invitation"): blessing, verse, story, live
  *     countdown, details, timeline, venue & map, pull quote, directions & share,
  *     and footer Easter egg.
@@ -16,12 +16,14 @@
   if (!CFG) return;
 
   const STORAGE_LANG_KEY = "ve_invite_lang";
+  const STORAGE_THEME_KEY = "ve_invite_theme";
   const STORAGE_MUTE_KEY = "ve_invite_muted";
   const SESSION_AUTOPLAY_KEY = "ve_invite_autoplay";
 
   const state = {
     page: document.body ? document.body.getAttribute("data-page") || "cover" : "cover",
     lang: "en",
+    themeId: CFG.defaultTheme || "emerald-card",
     guestName: "",
     isNavigating: false,
     audio: null,
@@ -64,6 +66,7 @@
     const params = new URLSearchParams(window.location.search);
     const toParam = params.get("to");
     const langParam = params.get("lang");
+    const themeParam = params.get("theme");
 
     state.guestName = sanitizeGuestName(toParam);
 
@@ -77,6 +80,17 @@
       }
     }
 
+    const themes = CFG.themes || {};
+    if (themeParam && themes[themeParam]) {
+      state.themeId = themeParam;
+      safeStorageSet(window.localStorage, STORAGE_THEME_KEY, themeParam);
+    } else {
+      const savedTheme = safeStorageGet(window.localStorage, STORAGE_THEME_KEY);
+      if (savedTheme && themes[savedTheme]) {
+        state.themeId = savedTheme;
+      }
+    }
+
     state.audioMuted = safeStorageGet(window.localStorage, STORAGE_MUTE_KEY) === "true";
   }
 
@@ -84,6 +98,7 @@
     const params = new URLSearchParams();
     if (state.guestName) params.set("to", state.guestName);
     params.set("lang", state.lang);
+    if (state.themeId) params.set("theme", state.themeId);
     const qs = params.toString();
     return qs ? targetFile + "?" + qs : targetFile;
   }
@@ -134,6 +149,9 @@
     if (CFG.venue.mapsUrl) {
       return CFG.venue.mapsUrl;
     }
+    if (CFG.venue.mapsQuery) {
+      return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(CFG.venue.mapsQuery);
+    }
     if (hasCoordinates()) {
       const lat = Number(CFG.venue.lat);
       const lng = Number(CFG.venue.lng);
@@ -143,10 +161,13 @@
   }
 
   function buildMapEmbedUrl() {
+    const zoom = Number(CFG.venue.mapZoom) || 15;
+    if (CFG.venue.mapsQuery) {
+      return "https://maps.google.com/maps?q=" + encodeURIComponent(CFG.venue.mapsQuery) + "&z=" + zoom + "&output=embed";
+    }
     if (!hasCoordinates()) return "";
     const lat = Number(CFG.venue.lat);
     const lng = Number(CFG.venue.lng);
-    const zoom = Number(CFG.venue.mapZoom) || 15;
     return "https://maps.google.com/maps?q=" + encodeURIComponent(lat + "," + lng) + "&z=" + zoom + "&output=embed";
   }
 
@@ -211,12 +232,13 @@
   }
 
   /* ------------------------------------------------------------------------
-   * Theme Tokens -> CSS Custom Properties & Meta Tags
+   * Theme Packages -> CSS Custom Properties & Theme Switcher
    * ---------------------------------------------------------------------- */
-  function applyThemeTokens() {
+  function applyThemeTokens(themeId) {
     const root = document.documentElement;
     const t = CFG.theme || {};
-    const c = t.colors || {};
+    const pkg = (CFG.themes && CFG.themes[themeId]) || null;
+    const c = (pkg && pkg.colors) || t.colors || {};
     const f = t.fonts || {};
     const r = t.radius || {};
     const s = t.shadow || {};
@@ -253,6 +275,63 @@
         root.style.setProperty(prop, map[prop]);
       }
     });
+
+    if (c.maroon) {
+      const tc = document.querySelector('meta[name="theme-color"]');
+      if (tc) tc.setAttribute("content", c.maroon);
+    }
+
+    const activeDot = document.getElementById("activeThemeDot");
+    if (activeDot && (pkg && pkg.swatch || c.maroon)) {
+      activeDot.style.backgroundColor = (pkg && pkg.swatch) || c.maroon;
+    }
+  }
+
+  function renderThemeMenu() {
+    const menu = document.getElementById("themeMenu");
+    const toggleBtn = document.getElementById("themeToggleBtn");
+    if (!menu || !toggleBtn || !CFG.themes) return;
+
+    const copy = CFG.copy[state.lang] || CFG.copy.en;
+    setText("themeToggleLabel", copy.themeLabel || "Theme");
+    toggleBtn.setAttribute("aria-label", copy.themeAria || "Choose color theme");
+
+    menu.innerHTML = "";
+    Object.keys(CFG.themes).forEach(function (id) {
+      const item = CFG.themes[id];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "theme-option" + (id === state.themeId ? " is-active" : "");
+      btn.setAttribute("role", "menuitemradio");
+      btn.setAttribute("aria-checked", id === state.themeId ? "true" : "false");
+
+      const sw = document.createElement("span");
+      sw.className = "theme-option__swatch";
+      sw.style.backgroundColor = item.swatch || (item.colors && item.colors.maroon) || "#4A0E1C";
+
+      const label = document.createElement("span");
+      label.textContent = pick(item.label, id);
+
+      btn.appendChild(sw);
+      btn.appendChild(label);
+      btn.addEventListener("click", function () {
+        vibrateSoft(10);
+        state.themeId = id;
+        safeStorageSet(window.localStorage, STORAGE_THEME_KEY, id);
+        applyThemeTokens(id);
+        renderThemeMenu();
+        syncNavLinks();
+        closeThemeMenu();
+      });
+      menu.appendChild(btn);
+    });
+  }
+
+  function closeThemeMenu() {
+    const menu = document.getElementById("themeMenu");
+    const btn = document.getElementById("themeToggleBtn");
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute("aria-expanded", "false");
   }
 
   function applyMeta() {
@@ -276,16 +355,12 @@
       const canonical = document.querySelector('link[rel="canonical"]');
       if (canonical) canonical.setAttribute("href", m.canonicalUrl);
     }
-    if (m.themeColor) {
-      const tc = document.querySelector('meta[name="theme-color"]');
-      if (tc) tc.setAttribute("content", m.themeColor);
-    }
   }
 
   function logDummyChecklist() {
     if (Array.isArray(CFG.dummyFields) && CFG.dummyFields.length > 0) {
       const rows = CFG.dummyFields.map(function (path, idx) {
-        return { item: idx + 1, configPath: path, status: "Stand-in (replace before publishing)" };
+        return { item: idx + 1, configPath: path, status: "Optional" };
       });
       console.table(rows);
     }
@@ -302,12 +377,16 @@
       groom: pickCouple("groomFirst"),
       bride: pickCouple("brideFirst"),
       event: pick(CFG.event.name),
+      venue: pick(CFG.venue.name),
+      date: pick(CFG.event.dateDisplay),
+      city: pick(CFG.venue.cityShort),
     };
 
-    // Language toggle button
+    // Language & theme controls
     setText("langToggleLabel", copy.langLabel);
     const langBtn = document.getElementById("langToggle");
     if (langBtn) langBtn.setAttribute("aria-label", copy.langAria);
+    renderThemeMenu();
 
     // Back-to-cover link (on invitation.html)
     setText("backToCoverLabel", copy.backToCover);
@@ -347,18 +426,18 @@
       setText("blessingQuote", copy.blessingQuote);
       setText("blessingPrefix", copy.blessingPrefix);
       setText("groomParents", pick(CFG.parents.groom));
-      setText("groomParentsRole", formatTemplate(copy.parentsGroomRole, { name: pickCouple("groomFirst") }));
-      setText("parentsAnd", copy.andConnector);
-      setText("brideParents", pick(CFG.parents.bride));
-      setText("brideParentsRole", formatTemplate(copy.parentsBrideRole, { name: pickCouple("brideFirst") }));
+      setText("groomParentsRole", copy.groomParentsRole);
       setText("inviteSentence", formatTemplate(copy.inviteSentence, coupleVars));
       setText("groomFull", pickCouple("groomFull"));
+      setText("groomQual", CFG.couple.groomQual ? ", " + CFG.couple.groomQual : "");
       const markEl = document.getElementById("coupleMark");
       if (markEl) {
         markEl.innerHTML = "";
         markEl.appendChild(createBondSvg("bond-mark--couple"));
       }
       setText("brideFull", pickCouple("brideFull"));
+      setText("brideQual", CFG.couple.brideQual ? ", " + CFG.couple.brideQual : "");
+      setText("brideParentsLine", copy.brideParentsPrefix + " " + pick(CFG.parents.bride));
 
       // Verse block
       setText("verseTitle", copy.verseTitle);
@@ -668,10 +747,11 @@
     vibrateSoft(12);
     const copy = CFG.copy[state.lang] || CFG.copy.en;
     const vars = {
-      groom: CFG.couple.groomFirst,
-      bride: CFG.couple.brideFirst,
+      groom: pickCouple("groomFirst"),
+      bride: pickCouple("brideFirst"),
       event: pick(CFG.event.name),
       date: pick(CFG.event.dateDisplay),
+      venue: pick(CFG.venue.name),
       city: pick(CFG.venue.cityShort),
     };
 
@@ -812,7 +892,6 @@
   }
 
   function openInvitation(e) {
-    // Allow Ctrl/Cmd/Shift/Middle-click to open natively in a new browser tab
     if (e && (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1)) {
       return;
     }
@@ -846,6 +925,28 @@
         state.lang = state.lang === "en" ? "ta" : "en";
         safeStorageSet(window.localStorage, STORAGE_LANG_KEY, state.lang);
         renderCopyAndContent();
+      });
+    }
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    const themeMenu = document.getElementById("themeMenu");
+    if (themeBtn && themeMenu) {
+      themeBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const willOpen = themeMenu.hidden;
+        themeMenu.hidden = !willOpen;
+        themeBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+      document.addEventListener("click", function (e) {
+        if (!themeMenu.hidden && !e.target.closest("#themePicker")) {
+          closeThemeMenu();
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !themeMenu.hidden) {
+          closeThemeMenu();
+          themeBtn.focus();
+        }
       });
     }
 
@@ -885,9 +986,9 @@
   }
 
   function boot() {
-    applyThemeTokens();
-    applyMeta();
     parseParams();
+    applyThemeTokens(state.themeId);
+    applyMeta();
     logDummyChecklist();
 
     if (window.InviteFX) {
