@@ -402,12 +402,15 @@
 
       // Cover
       setText("coverEyebrow", copy.coverEyebrow);
+      setText("coverBlessingSub", copy.coverBlessingSub || "");
+      setText("coverTitleTop", copy.coverTitleTop || "");
+      setText("coverTitleScript", copy.coverTitleScript || "");
       const greetingText = state.guestName
         ? formatTemplate(copy.coverGreetingNamed, { guest: state.guestName })
         : copy.coverGreetingGeneric;
       setText("coverGreeting", greetingText);
-      setText("coverInviteLine", formatTemplate(copy.coverInviteLine, coupleVars));
       setText("coverGroom", pickCouple("groomFirst"));
+      setText("coverGroomSub", state.lang === "en" ? CFG.couple.groomFirstTa || "" : CFG.couple.groomFirst || "");
       const wedsEl = document.getElementById("coverWeds");
       if (wedsEl) {
         if (state.lang === "ta") {
@@ -418,6 +421,7 @@
         }
       }
       setText("coverBride", pickCouple("brideFirst"));
+      setText("coverBrideSub", state.lang === "en" ? CFG.couple.brideFirstTa || "" : CFG.couple.brideFirst || "");
       setText("coverMeta", pick(CFG.event.dateDisplay) + "  •  " + pick(CFG.venue.cityShort));
       setText("openInviteLabel", copy.openInviteBtn);
     } else {

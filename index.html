@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Mukta+Malar:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261219-6">
+  <link rel="stylesheet" href="css/style.css?v=20261219-8">
 </head>
 <body data-page="cover">
   <!-- Ambient Petal Canvas & Desktop Pointer Glow -->
@@ -83,34 +83,90 @@
     <div class="curtain curtain--left" aria-hidden="true"></div>
     <div class="curtain curtain--right" aria-hidden="true"></div>
 
+    <!-- Botanical Corner Floral Vines -->
+    <svg class="cover-floral cover-floral--left" viewBox="0 0 240 220" fill="none" aria-hidden="true">
+      <path d="M-8 10 C55 24, 98 62, 128 118 C148 154, 152 184, 146 212" stroke="var(--color-gold)" stroke-width="1.2" opacity="0.78"/>
+      <path d="M12 6 C72 8, 124 28, 182 44" stroke="var(--color-gold)" stroke-width="1" opacity="0.62"/>
+      <!-- Sage leaves -->
+      <ellipse cx="48" cy="48" rx="18" ry="8" transform="rotate(-32 48 48)" fill="#3F6B54" opacity="0.9"/>
+      <ellipse cx="88" cy="82" rx="17" ry="7.5" transform="rotate(-18 88 82)" fill="#4D7C62" opacity="0.88"/>
+      <ellipse cx="116" cy="128" rx="16" ry="7" transform="rotate(-48 116 128)" fill="#385E4A" opacity="0.9"/>
+      <ellipse cx="122" cy="36" rx="15" ry="6.5" transform="rotate(24 122 36)" fill="#4D7C62" opacity="0.82"/>
+      <ellipse cx="152" cy="52" rx="14" ry="6" transform="rotate(14 152 52)" fill="#3B644F" opacity="0.85"/>
+      <!-- Dusty rose buds & ivory berries -->
+      <circle cx="88" cy="22" r="10.5" fill="#D29A94"/>
+      <circle cx="62" cy="34" r="11.5" fill="#C48680"/>
+      <circle cx="106" cy="42" r="7.5" fill="#DBA9A2"/>
+      <circle cx="44" cy="24" r="4.5" fill="#F3EBD8"/>
+      <circle cx="78" cy="54" r="4" fill="#E7CC80"/>
+      <circle cx="136" cy="88" r="3.5" fill="#F3EBD8" opacity="0.85"/>
+    </svg>
+
+    <svg class="cover-floral cover-floral--right" viewBox="0 0 240 220" fill="none" aria-hidden="true">
+      <path d="M-8 10 C55 24, 98 62, 128 118 C148 154, 152 184, 146 212" stroke="var(--color-gold)" stroke-width="1.2" opacity="0.78"/>
+      <path d="M12 6 C72 8, 124 28, 182 44" stroke="var(--color-gold)" stroke-width="1" opacity="0.62"/>
+      <ellipse cx="48" cy="48" rx="18" ry="8" transform="rotate(-32 48 48)" fill="#3F6B54" opacity="0.9"/>
+      <ellipse cx="88" cy="82" rx="17" ry="7.5" transform="rotate(-18 88 82)" fill="#4D7C62" opacity="0.88"/>
+      <ellipse cx="116" cy="128" rx="16" ry="7" transform="rotate(-48 116 128)" fill="#385E4A" opacity="0.9"/>
+      <ellipse cx="122" cy="36" rx="15" ry="6.5" transform="rotate(24 122 36)" fill="#4D7C62" opacity="0.82"/>
+      <ellipse cx="152" cy="52" rx="14" ry="6" transform="rotate(14 152 52)" fill="#3B644F" opacity="0.85"/>
+      <circle cx="88" cy="22" r="10.5" fill="#D29A94"/>
+      <circle cx="62" cy="34" r="11.5" fill="#C48680"/>
+      <circle cx="106" cy="42" r="7.5" fill="#DBA9A2"/>
+      <circle cx="44" cy="24" r="4.5" fill="#F3EBD8"/>
+      <circle cx="78" cy="54" r="4" fill="#E7CC80"/>
+      <circle cx="136" cy="88" r="3.5" fill="#F3EBD8" opacity="0.85"/>
+    </svg>
+
     <!-- Parallax Temple Arch & Kolam Backdrop -->
-    <div class="cover-backdrop" data-parallax="0.18" aria-hidden="true">
+    <div class="cover-backdrop" data-parallax="0.16" aria-hidden="true">
       <svg class="cover-kolam" viewBox="0 0 400 400" fill="none">
-        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 6"/>
-        <circle cx="200" cy="200" r="150" stroke="currentColor" stroke-width="1.1"/>
-        <rect x="94" y="94" width="212" height="212" rx="28" stroke="currentColor" stroke-width="1"/>
-        <rect x="94" y="94" width="212" height="212" rx="28" transform="rotate(45 200 200)" stroke="currentColor" stroke-width="1"/>
+        <circle cx="200" cy="200" r="185" stroke="currentColor" stroke-width="0.8" stroke-dasharray="3 6"/>
+        <circle cx="200" cy="200" r="150" stroke="currentColor" stroke-width="1"/>
       </svg>
     </div>
 
-    <div class="cover-card cover-card--enter">
+    <div class="cover-card cover-card--arch cover-card--enter">
       <div class="diya-glow" aria-hidden="true"></div>
-      <div class="cover-ornament" aria-hidden="true">
-        <svg viewBox="0 0 120 36" fill="none">
-          <path d="M8 18H46M74 18H112" stroke="currentColor" stroke-width="1"/>
-          <path d="M60 4C64 11 64 17 60 22C56 17 56 11 60 4Z" fill="#D96B27"/>
-          <path d="M51 22Q60 29 69 22Z" fill="currentColor"/>
-        </svg>
-      </div>
-      <p class="eyebrow" id="coverEyebrow"></p>
-      <p class="cover-greeting" id="coverGreeting"></p>
-      <p class="cover-subline" id="coverInviteLine"></p>
 
-      <h1 class="cover-names">
-        <span class="cover-names__groom" id="coverGroom"></span>
+      <!-- Hairline-Flanked Eyebrow & Tamil Invocation -->
+      <div class="cover-eyebrow-row">
+        <span class="cover-eyebrow-line" aria-hidden="true"></span>
+        <p class="eyebrow eyebrow--inline" id="coverEyebrow"></p>
+        <span class="cover-eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <p class="cover-blessing-sub" id="coverBlessingSub"></p>
+
+      <!-- Editorial Lockup: WEDDING / Invitation -->
+      <p class="cover-title-lockup" aria-label="Wedding Invitation">
+        <span class="cover-title-top" id="coverTitleTop"></span>
+        <span class="cover-title-script" id="coverTitleScript"></span>
+      </p>
+
+      <!-- Personalized Greeting -->
+      <p class="cover-greeting" id="coverGreeting"></p>
+
+      <!-- Flowing Calligraphic Couple Names + Bilingual Subtitles -->
+      <h1 class="cover-names cover-names--script">
+        <span class="cover-person">
+          <span class="cover-names__groom" id="coverGroom"></span>
+          <span class="cover-person__sub" id="coverGroomSub"></span>
+        </span>
         <span class="cover-names__weds" id="coverWeds"></span>
-        <span class="cover-names__bride" id="coverBride"></span>
+        <span class="cover-person">
+          <span class="cover-names__bride" id="coverBride"></span>
+          <span class="cover-person__sub" id="coverBrideSub"></span>
+        </span>
       </h1>
+
+      <!-- Diamond Gold Divider -->
+      <div class="cover-diamond-divider" aria-hidden="true">
+        <span class="cover-diamond-divider__line"></span>
+        <span class="cover-diamond-divider__dot"></span>
+        <span class="cover-diamond-divider__gem"></span>
+        <span class="cover-diamond-divider__dot"></span>
+        <span class="cover-diamond-divider__line"></span>
+      </div>
 
       <p class="cover-meta" id="coverMeta"></p>
 
@@ -125,9 +181,9 @@
     </div>
   </main>
 
-  <script src="data/themes/palettes.js?v=20261219-6" defer></script>
-  <script src="data/invite.config.js?v=20261219-6" defer></script>
-  <script src="js/fx.js?v=20261219-6" defer></script>
-  <script src="js/app.js?v=20261219-6" defer></script>
+  <script src="data/themes/palettes.js?v=20261219-8" defer></script>
+  <script src="data/invite.config.js?v=20261219-8" defer></script>
+  <script src="js/fx.js?v=20261219-8" defer></script>
+  <script src="js/app.js?v=20261219-8" defer></script>
 </body>
 </html>
