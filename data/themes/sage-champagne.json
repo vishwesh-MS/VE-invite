@@ -1,0 +1,22 @@
+{
+  "id": "sage-champagne",
+  "label": {
+    "en": "Sage Leaf & Champagne",
+    "ta": "இலைப்பச்சை & தங்கம்"
+  },
+  "swatch": "#263D2E",
+  "colors": {
+    "maroon": "#263D2E",
+    "maroonDeep": "#16261C",
+    "maroonRich": "#35533F",
+    "gold": "#D1B46E",
+    "goldBright": "#ECD597",
+    "goldMuted": "#7E672E",
+    "ivory": "#FAF7F0",
+    "ivorySoft": "#ECE7DA",
+    "saffron": "#B85635",
+    "saffronGlow": "#E2835B",
+    "ink": "#1A2920",
+    "inkMuted": "#475B4E"
+  }
+}

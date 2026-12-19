@@ -1,0 +1,22 @@
+{
+  "id": "royal-maroon",
+  "label": {
+    "en": "Royal Maroon",
+    "ta": "ராஜ மெரூன்"
+  },
+  "swatch": "#4A0E1C",
+  "colors": {
+    "maroon": "#4A0E1C",
+    "maroonDeep": "#2D0710",
+    "maroonRich": "#641729",
+    "gold": "#C9A24D",
+    "goldBright": "#E7CA7E",
+    "goldMuted": "#8F6D26",
+    "ivory": "#FBF6EC",
+    "ivorySoft": "#F3E8D3",
+    "saffron": "#D96B27",
+    "saffronGlow": "#F39A4A",
+    "ink": "#291015",
+    "inkMuted": "#5E3B42"
+  }
+}

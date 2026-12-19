@@ -1,0 +1,22 @@
+{
+  "id": "emerald-card",
+  "label": {
+    "en": "Emerald & Maroon",
+    "ta": "மரகதப் பச்சை"
+  },
+  "swatch": "#14422D",
+  "colors": {
+    "maroon": "#14422D",
+    "maroonDeep": "#0B281B",
+    "maroonRich": "#1E583D",
+    "gold": "#C8A34B",
+    "goldBright": "#E7CC80",
+    "goldMuted": "#7E5E1D",
+    "ivory": "#FBF6EC",
+    "ivorySoft": "#F3EBD8",
+    "saffron": "#9A2635",
+    "saffronGlow": "#D96B27",
+    "ink": "#162A1F",
+    "inkMuted": "#42594C"
+  }
+}

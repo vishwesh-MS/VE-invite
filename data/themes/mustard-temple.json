@@ -1,0 +1,22 @@
+{
+  "id": "mustard-temple",
+  "label": {
+    "en": "Temple Ochre & Vermilion",
+    "ta": "மஞ்சள் & குங்குமம்"
+  },
+  "swatch": "#5E3C0C",
+  "colors": {
+    "maroon": "#5E3C0C",
+    "maroonDeep": "#3B2404",
+    "maroonRich": "#7B5014",
+    "gold": "#DCB862",
+    "goldBright": "#F3D98C",
+    "goldMuted": "#8F6A1B",
+    "ivory": "#FCF7EA",
+    "ivorySoft": "#F3E8CB",
+    "saffron": "#A62B2B",
+    "saffronGlow": "#DC5D3E",
+    "ink": "#2B1B05",
+    "inkMuted": "#5E4521"
+  }
+}

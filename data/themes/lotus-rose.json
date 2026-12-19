@@ -1,0 +1,22 @@
+{
+  "id": "lotus-rose",
+  "label": {
+    "en": "Lotus Wine & Rose",
+    "ta": "தாமரை சிவப்பு"
+  },
+  "swatch": "#5D1C34",
+  "colors": {
+    "maroon": "#5D1C34",
+    "maroonDeep": "#3B0F20",
+    "maroonRich": "#782846",
+    "gold": "#D4AE60",
+    "goldBright": "#EED291",
+    "goldMuted": "#8E6924",
+    "ivory": "#FDF6F4",
+    "ivorySoft": "#F4E4E0",
+    "saffron": "#C86432",
+    "saffronGlow": "#EB9058",
+    "ink": "#2D111C",
+    "inkMuted": "#663D4D"
+  }
+}

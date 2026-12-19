@@ -1,0 +1,22 @@
+{
+  "id": "sandal-crimson",
+  "label": {
+    "en": "Sandalwood Silk",
+    "ta": "சந்தனப் பட்டு"
+  },
+  "swatch": "#5A3514",
+  "colors": {
+    "maroon": "#5A3514",
+    "maroonDeep": "#381E09",
+    "maroonRich": "#76481D",
+    "gold": "#D1A84E",
+    "goldBright": "#EED085",
+    "goldMuted": "#8A641E",
+    "ivory": "#FDF8EE",
+    "ivorySoft": "#F4E8D0",
+    "saffron": "#A82636",
+    "saffronGlow": "#DC6A35",
+    "ink": "#2C1909",
+    "inkMuted": "#61442B"
+  }
+}

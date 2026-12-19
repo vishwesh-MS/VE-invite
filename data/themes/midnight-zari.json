@@ -1,0 +1,22 @@
+{
+  "id": "midnight-zari",
+  "label": {
+    "en": "Midnight Indigo & Zari",
+    "ta": "நீல இரவு & சரிகை"
+  },
+  "swatch": "#131D3B",
+  "colors": {
+    "maroon": "#131D3B",
+    "maroonDeep": "#0A1024",
+    "maroonRich": "#1D2C56",
+    "gold": "#D6B25E",
+    "goldBright": "#F0D68D",
+    "goldMuted": "#8B6C24",
+    "ivory": "#F9F6EE",
+    "ivorySoft": "#EDE7D6",
+    "saffron": "#C95638",
+    "saffronGlow": "#EA885B",
+    "ink": "#121A31",
+    "inkMuted": "#414C6B"
+  }
+}

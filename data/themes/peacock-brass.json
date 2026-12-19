@@ -1,0 +1,22 @@
+{
+  "id": "peacock-brass",
+  "label": {
+    "en": "Peacock & Brass",
+    "ta": "மயில் நீலம்"
+  },
+  "swatch": "#0D3B3E",
+  "colors": {
+    "maroon": "#0D3B3E",
+    "maroonDeep": "#072325",
+    "maroonRich": "#165256",
+    "gold": "#D4AF5A",
+    "goldBright": "#EED38C",
+    "goldMuted": "#8A6A22",
+    "ivory": "#FAF6EE",
+    "ivorySoft": "#EFE8D6",
+    "saffron": "#D46028",
+    "saffronGlow": "#F2944B",
+    "ink": "#10282A",
+    "inkMuted": "#3E5B5D"
+  }
+}
