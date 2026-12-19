@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Mukta+Malar:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=20261219-2">
+  <link rel="stylesheet" href="css/style.css?v=20261219-3">
 </head>
 <body data-page="invitation">
   <!-- Scroll Progress Bar -->
@@ -116,49 +116,7 @@
       </div>
     </section>
 
-    <!-- 2. Verse Block (3 Original Lines) -->
-    <section id="verse" class="section section--maroon reveal" data-reveal="veil">
-      <div class="container container--narrow text-center">
-        <div class="verse-frame">
-          <div class="diya-badge" aria-hidden="true">
-            <div class="diya-glow diya-glow--sm"></div>
-            <svg class="icon-svg icon-svg--lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 3c2.2 2.7 2.2 5.2 0 7.4-2.2-2.2-2.2-4.7 0-7.4z" fill="#D96B27" stroke="#E7CA7E"/>
-              <path d="M4.5 14.5c3.2 4.5 11.8 4.5 15 0-3.5 1.6-11.5 1.6-15 0z" fill="#C9A24D" stroke="#E7CA7E"/>
-              <path d="M8 19h8" stroke="#E7CA7E"/>
-            </svg>
-          </div>
-          <p class="eyebrow" id="verseTitle"></p>
-          <blockquote class="verse-lines" id="verseLines"></blockquote>
-          <p class="mini-quote mini-quote--gold" id="verseQuote"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Story / Theme Section -->
-    <section id="story" class="section section--ivory reveal" data-reveal="rise">
-      <div class="container story-layout">
-        <div class="story-art reveal-child" data-reveal="slide-left" data-parallax="0.1" aria-hidden="true">
-          <svg class="story-mandala" viewBox="0 0 260 260" fill="none">
-            <circle cx="130" cy="130" r="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
-            <circle cx="130" cy="130" r="96" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M130 24 C150 64, 150 96, 130 130 C110 96, 110 64, 130 24 Z" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M130 236 C150 196, 150 164, 130 130 C110 164, 110 196, 130 236 Z" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M24 130 C64 110, 96 110, 130 130 C96 150, 64 150, 24 130 Z" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M236 130 C196 110, 164 110, 130 130 C164 150, 196 150, 236 130 Z" stroke="currentColor" stroke-width="1.2"/>
-          </svg>
-          <div class="story-monogram" id="storyMonogram"></div>
-        </div>
-        <div class="story-copy reveal-child" data-reveal="slide-right">
-          <p class="eyebrow eyebrow--dark" id="storyEyebrow"></p>
-          <h2 class="section-title section-title--dark" id="storyTitle"></h2>
-          <div class="story-paragraphs" id="storyParagraphs"></div>
-          <p class="mini-quote mini-quote--dark" id="storyQuote"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Live Countdown -->
+    <!-- 2. Live Countdown -->
     <section id="countdown" class="section section--maroon-deep reveal" data-reveal="rise">
       <div class="container container--narrow text-center">
         <p class="eyebrow" id="countdownEyebrow"></p>
@@ -247,25 +205,16 @@
       </div>
     </section>
 
-    <!-- 6. Evening Timeline (Scroll-Drawn Vertical Line) -->
-    <section id="timeline" class="section section--maroon reveal" data-reveal="rise">
-      <div class="container container--narrow">
-        <div class="section-header text-center">
-          <p class="eyebrow" id="timelineEyebrow"></p>
-          <h2 class="section-title" id="timelineTitle"></h2>
-          <p class="mini-quote mini-quote--gold" id="timelineQuote"></p>
-        </div>
-
-        <div class="timeline-track" id="timelineTrack">
-          <div class="timeline-line" aria-hidden="true">
-            <div class="timeline-line__fill" id="timelineLineFill"></div>
-          </div>
-          <ol class="timeline-list" id="timelineList"></ol>
-        </div>
+    <!-- 4. Pull Quote (Subtle Shimmer) -->
+    <section id="quote" class="section section--maroon reveal" data-reveal="veil">
+      <div class="container container--narrow text-center">
+        <blockquote class="pull-quote">
+          <p class="pull-quote__text gold-shimmer pull-quote__text--light" id="pullQuoteText"></p>
+        </blockquote>
       </div>
     </section>
 
-    <!-- 7. Venue Section & Lazy Map -->
+    <!-- 5. Venue Section & Lazy Map -->
     <section id="venue" class="section section--ivory reveal" data-reveal="rise">
       <div class="container venue-layout">
         <div class="venue-info reveal-child" data-reveal="slide-left">
@@ -273,7 +222,6 @@
           <h2 class="section-title section-title--dark" id="venueTitle"></h2>
           <h3 class="venue-name" id="venueName"></h3>
           <address class="venue-address" id="venueAddress"></address>
-          <p class="venue-note" id="venueNote"></p>
           <a id="venueMapsBtn" class="btn-primary btn-primary--maroon magnetic" target="_blank" rel="noopener noreferrer">
             <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11z"/><circle cx="12" cy="10" r="2.2"/>
@@ -299,17 +247,7 @@
       </div>
     </section>
 
-    <!-- 8. Pull Quote (Gold Shimmer) -->
-    <section id="quote" class="section section--maroon-deep reveal" data-reveal="veil">
-      <div class="container container--narrow text-center">
-        <blockquote class="pull-quote">
-          <p class="pull-quote__text gold-shimmer pull-quote__text--light" id="pullQuoteText"></p>
-          <footer class="pull-quote__attr pull-quote__attr--light" id="pullQuoteAttr"></footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- 9. Actions: Get Directions & Share -->
+    <!-- 6. Actions: Get Directions & Share -->
     <section id="actions" class="section section--maroon reveal" data-reveal="rise">
       <div class="container container--narrow text-center">
         <p class="eyebrow" id="actionsEyebrow"></p>
@@ -353,8 +291,8 @@
     </div>
   </footer>
 
-  <script src="data/invite.config.js?v=20261219-2" defer></script>
-  <script src="js/fx.js?v=20261219-2" defer></script>
-  <script src="js/app.js?v=20261219-2" defer></script>
+  <script src="data/invite.config.js?v=20261219-3" defer></script>
+  <script src="js/fx.js?v=20261219-3" defer></script>
+  <script src="js/app.js?v=20261219-3" defer></script>
 </body>
 </html>

@@ -439,34 +439,6 @@
       setText("brideQual", CFG.couple.brideQual ? ", " + CFG.couple.brideQual : "");
       setText("brideParentsLine", copy.brideParentsPrefix + " " + pick(CFG.parents.bride));
 
-      // Verse block
-      setText("verseTitle", copy.verseTitle);
-      const verseEl = document.getElementById("verseLines");
-      if (verseEl) {
-        verseEl.innerHTML = "";
-        (copy.verseLines || []).forEach(function (line) {
-          const p = document.createElement("p");
-          p.textContent = line;
-          verseEl.appendChild(p);
-        });
-      }
-      setText("verseQuote", copy.verseQuote);
-
-      // Story section
-      renderMonogram("storyMonogram");
-      setText("storyEyebrow", copy.storyEyebrow);
-      setText("storyTitle", copy.storyTitle);
-      const storyParasEl = document.getElementById("storyParagraphs");
-      if (storyParasEl) {
-        storyParasEl.innerHTML = "";
-        (copy.storyParagraphs || []).forEach(function (para) {
-          const p = document.createElement("p");
-          p.textContent = formatTemplate(para, coupleVars);
-          storyParasEl.appendChild(p);
-        });
-      }
-      setText("storyQuote", copy.storyQuote);
-
       // Countdown labels
       setText("countdownEyebrow", copy.countdownEyebrow);
       setText("countdownTitle", copy.countdownTitle);
@@ -493,12 +465,6 @@
       if (detailsDirBtn) detailsDirBtn.href = directionsUrl;
       setText("detailsDirectionsLabel", copy.directionsBtn);
 
-      // Timeline
-      setText("timelineEyebrow", copy.timelineEyebrow);
-      setText("timelineTitle", copy.timelineTitle);
-      setText("timelineQuote", copy.timelineQuote);
-      renderTimeline(coupleVars);
-
       // Venue & Map
       setText("venueEyebrow", copy.venueEyebrow);
       setText("venueTitle", copy.venueTitle);
@@ -514,7 +480,7 @@
         addrEl.appendChild(document.createElement("br"));
         addrEl.appendChild(l2);
       }
-      setText("venueNote", copy.venueNote);
+      setText("venueNote", "");
       setText("openInMapsLabel", copy.openInMapsBtn);
       const venueMapsBtn = document.getElementById("venueMapsBtn");
       if (venueMapsBtn) venueMapsBtn.href = directionsUrl;
@@ -528,7 +494,6 @@
 
       // Pull quote
       setText("pullQuoteText", copy.pullQuote);
-      setText("pullQuoteAttr", "— " + copy.pullQuoteAttribution);
 
       // Actions (Get Directions & Share)
       setText("actionsEyebrow", copy.actionsEyebrow);
@@ -598,45 +563,6 @@
     card.appendChild(meta);
     card.appendChild(note);
     wrap.appendChild(card);
-  }
-
-  function renderTimeline(coupleVars) {
-    const list = document.getElementById("timelineList");
-    if (!list) return;
-    list.innerHTML = "";
-
-    (CFG.timeline || []).forEach(function (item, idx) {
-      const li = document.createElement("li");
-      li.className = "timeline-item";
-      li.style.transitionDelay = Math.min(idx * 85, 360) + "ms";
-
-      const dot = document.createElement("span");
-      dot.className = "timeline-dot";
-      dot.setAttribute("aria-hidden", "true");
-
-      const content = document.createElement("div");
-      content.className = "timeline-card";
-
-      const time = document.createElement("p");
-      time.className = "timeline-time";
-      time.textContent = pick(item.time);
-
-      const title = document.createElement("h3");
-      title.className = "timeline-title";
-      title.textContent = pick(item.title);
-
-      const detail = document.createElement("p");
-      detail.className = "timeline-detail";
-      detail.textContent = formatTemplate(pick(item.detail), coupleVars || {});
-
-      content.appendChild(time);
-      content.appendChild(title);
-      content.appendChild(detail);
-
-      li.appendChild(dot);
-      li.appendChild(content);
-      list.appendChild(li);
-    });
   }
 
   /* ------------------------------------------------------------------------
