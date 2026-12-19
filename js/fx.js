@@ -575,7 +575,7 @@
   }
 
   function initCardInteractions() {
-    const cards = document.querySelectorAll(".detail-card, .timeline-card, .countdown-cell, .parents-grid");
+    const cards = document.querySelectorAll(".detail-card, .timeline-card, .countdown-cell, .blessing-card");
     for (let i = 0; i < cards.length; i++) {
       const card = cards[i];
       if (card.dataset.cardInteractiveBound) continue;

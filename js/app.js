@@ -425,11 +425,11 @@
       setText("coverMeta", pick(CFG.event.dateDisplay) + "  •  " + pick(CFG.venue.cityShort));
       setText("openInviteLabel", copy.openInviteBtn);
     } else {
-      // Blessing & Parents
-      setText("blessingQuote", copy.blessingQuote);
+      // Blessing & Family Card
       setText("blessingPrefix", copy.blessingPrefix);
-      setText("groomParents", pick(CFG.parents.groom));
-      setText("groomParentsRole", copy.groomParentsRole);
+      setText("blessingTitleLead", copy.blessingTitleLead);
+      setText("blessingTitleScript", copy.blessingTitleScript);
+      setText("blessingSub", copy.blessingSub);
       setText("inviteSentence", formatTemplate(copy.inviteSentence, coupleVars));
       setText("groomFull", pickCouple("groomFull"));
       setText("groomQual", CFG.couple.groomQual ? ", " + CFG.couple.groomQual : "");
@@ -440,7 +440,10 @@
       }
       setText("brideFull", pickCouple("brideFull"));
       setText("brideQual", CFG.couple.brideQual ? ", " + CFG.couple.brideQual : "");
-      setText("brideParentsLine", copy.brideParentsPrefix + " " + pick(CFG.parents.bride));
+      setText("groomFamilyLabel", copy.groomFamilyLabel);
+      setText("groomParents", pick(CFG.parents.groom));
+      setText("brideFamilyLabel", copy.brideFamilyLabel);
+      setText("brideParents", pick(CFG.parents.bride));
 
       // Countdown labels
       setText("countdownEyebrow", copy.countdownEyebrow);
