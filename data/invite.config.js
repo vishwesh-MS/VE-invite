@@ -150,7 +150,7 @@ window.INVITE = {
       loaderText: "Preparing your invitation",
       skipLoader: "Skip",
       coverEyebrow: "௨ · Sri Muneeswaran Thunai",
-      coverBlessingSub: "ஸ்ரீ முனீஸ்வரன் துணை · பெரியோர்களின் நல்லாசியுடன்",
+      coverBlessingSub: "ஸ்ரீ முனீஸ்வரன் துணை\nபெரியோர்களின் நல்லாசியுடன்",
       coverTitleTop: "WEDDING",
       coverTitleScript: "Invitation",
       coverGreetingNamed: "Dear {guest},",

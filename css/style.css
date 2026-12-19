@@ -595,10 +595,12 @@ a {
 }
 
 .cover-blessing-sub {
-  margin: 0 0 1.15rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-tamil-body);
   font-size: 0.86rem;
-  color: rgba(243, 232, 211, 0.84);
+  line-height: 1.55;
+  white-space: pre-line;
+  color: rgba(243, 232, 211, 0.86);
 }
 
 .cover-title-lockup {
