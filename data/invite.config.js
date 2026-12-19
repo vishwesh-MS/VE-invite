@@ -19,46 +19,23 @@ window.INVITE = {
     canonicalUrl: "",
     ogImage: "assets/preview.png",
     ogImageSvg: "assets/preview.svg",
-    themeColor: "#14422D",
-  },
-
-  defaultTheme: "emerald-card",
-
-  themes: window.INVITE_THEMES || {
-    "emerald-card": {
-      label: { en: "Emerald & Maroon", ta: "மரகதப் பச்சை" },
-      swatch: "#14422D",
-      colors: {
-        maroon: "#14422D",
-        maroonDeep: "#0B281B",
-        maroonRich: "#1E583D",
-        gold: "#C8A34B",
-        goldBright: "#E7CC80",
-        goldMuted: "#7E5E1D",
-        ivory: "#FBF6EC",
-        ivorySoft: "#F3EBD8",
-        saffron: "#9A2635",
-        saffronGlow: "#D96B27",
-        ink: "#162A1F",
-        inkMuted: "#42594C",
-      },
-    },
+    themeColor: "#4A0E1C",
   },
 
   theme: {
     colors: {
-      maroon: "#14422D",
-      maroonDeep: "#0B281B",
-      maroonRich: "#1E583D",
-      gold: "#C8A34B",
-      goldBright: "#E7CC80",
-      goldMuted: "#7E5E1D",
+      maroon: "#4A0E1C",
+      maroonDeep: "#2D0710",
+      maroonRich: "#641729",
+      gold: "#C9A24D",
+      goldBright: "#E7CA7E",
+      goldMuted: "#8F6D26",
       ivory: "#FBF6EC",
-      ivorySoft: "#F3EBD8",
-      saffron: "#9A2635",
-      saffronGlow: "#D96B27",
-      ink: "#162A1F",
-      inkMuted: "#42594C",
+      ivorySoft: "#F3E8D3",
+      saffron: "#D96B27",
+      saffronGlow: "#F39A4A",
+      ink: "#291015",
+      inkMuted: "#5E3B42",
     },
     fonts: {
       display: "'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif",
@@ -74,17 +51,17 @@ window.INVITE = {
       pill: "999px",
     },
     shadow: {
-      card: "0 18px 46px rgba(10, 26, 18, 0.28)",
-      soft: "0 10px 28px rgba(16, 42, 31, 0.14)",
-      glow: "0 0 32px rgba(200, 163, 75, 0.28)",
+      card: "0 18px 46px rgba(24, 4, 9, 0.28)",
+      soft: "0 10px 28px rgba(45, 7, 16, 0.14)",
+      glow: "0 0 32px rgba(201, 162, 77, 0.28)",
     },
   },
 
   couple: {
     groomFirst: "V. Vijay Krishna",
-    groomFirstTa: "வி. விஜய் கிருஷ்ணா",
+    groomFirstTa: "வீ. விஜய் கிருஷ்ணா",
     groomFull: "V. Vijay Krishna",
-    groomFullTa: "வி. விஜய் கிருஷ்ணா",
+    groomFullTa: "வீ. விஜய் கிருஷ்ணா",
     groomQual: "B.Tech.",
     brideFirst: "E. Elakkiyadharani",
     brideFirstTa: "இ. இலக்கியதாரணி",
@@ -101,7 +78,7 @@ window.INVITE = {
   parents: {
     groom: {
       en: "Mr. K. Veeramoorthy & Mrs. V. Nanammal",
-      ta: "திரு. கே. வீரமூர்த்தி & திருமதி. வி. நானம்மாள்",
+      ta: "திரு. கே. வீரமூர்த்தி & திருமதி. வீ. நானம்மாள்",
     },
     bride: {
       en: "Mr. P. Elango & Mrs. E. Latha",
@@ -168,8 +145,6 @@ window.INVITE = {
     en: {
       langLabel: "தமிழ்",
       langAria: "Switch language to Tamil",
-      themeLabel: "Theme",
-      themeAria: "Choose color theme",
       backToCover: "Cover",
       backToCoverAria: "Return to the cover page",
       loaderText: "Preparing your invitation",
@@ -231,8 +206,6 @@ window.INVITE = {
     ta: {
       langLabel: "English",
       langAria: "Switch language to English",
-      themeLabel: "நிறம்",
-      themeAria: "வண்ண அமைப்பைத் தேர்ந்தெடுக்கவும்",
       backToCover: "முகப்பு",
       backToCoverAria: "முகப்புப் பக்கத்திற்குத் திரும்புக",
       loaderText: "அழைப்பிதழ் தயாராகிறது",
