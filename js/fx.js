@@ -185,9 +185,24 @@
     ctx.restore();
   }
 
+  const BURST_HEART_COLORS = [
+    "rgba(222, 64, 96, 0.92)",
+    "rgba(244, 134, 158, 0.92)",
+    "rgba(231, 202, 126, 0.94)",
+    "rgba(217, 107, 39, 0.88)",
+  ];
+
+  const BURST_FLOWER_COLORS = [
+    "rgba(251, 246, 236, 0.95)",
+    "rgba(231, 202, 126, 0.94)",
+    "rgba(246, 184, 198, 0.94)",
+    "rgba(243, 154, 74, 0.90)",
+  ];
+
   function drawTrailParticle(p) {
     if (p.kind === "heart") drawHeartShape(p);
     else if (p.kind === "flower") drawFlowerShape(p);
+    else if (p.kind === "petal") drawPetalShape(p);
     else drawSparkleShape(p);
   }
 
@@ -243,21 +258,23 @@
 
     for (let i = confettiParticles.length - 1; i >= 0; i--) {
       const c = confettiParticles[i];
-      c.x += c.vx;
+      c.sway += c.swaySpeed;
+      c.twinkle += 0.24;
+      c.x += c.vx + Math.sin(c.sway) * 0.42;
       c.y += c.vy;
-      c.vy += 0.14;
-      c.vx *= 0.99;
+      c.vy += 0.11;
+      c.vx *= 0.985;
       c.rot += c.vRot;
       c.life -= 1;
 
-      if (c.life <= 0 || c.y > height + 40) {
+      if (c.life <= 0 || c.y > height + 48) {
         confettiParticles.splice(i, 1);
         continue;
       }
 
       ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, c.life / 40));
-      drawPetalShape(c);
+      ctx.globalAlpha = Math.max(0, Math.min(1, c.life / 36));
+      drawTrailParticle(c);
       ctx.restore();
     }
 
@@ -297,28 +314,70 @@
     }
   }
 
-  function spawnBurst(originX, originY, count) {
+  function spawnBurst(originX, originY, count, isWave) {
     if (prefersReduced || !ctx) return;
+    const isMobile = width < 640;
+    const maxActive = isMobile ? 220 : 340;
+    if (confettiParticles.length > maxActive) {
+      confettiParticles.splice(0, confettiParticles.length - maxActive);
+    }
+
     const x = originX !== undefined ? originX : width * 0.5;
     const y = originY !== undefined ? originY : height * 0.45;
-    const total = Math.min(count || 36, width < 640 ? 28 : 48);
+    const total = Math.min(count || 90, isMobile ? 95 : 135);
 
     for (let i = 0; i < total; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 2.4 + Math.random() * 5.2;
+      const roll = Math.random();
+      const kind =
+        roll < 0.44 ? "flower" : roll < 0.84 ? "heart" : roll < 0.94 ? "glitter" : "petal";
+      const colorPool =
+        kind === "flower"
+          ? BURST_FLOWER_COLORS
+          : kind === "heart"
+            ? BURST_HEART_COLORS
+            : kind === "glitter"
+              ? SPARKLE_COLORS
+              : PETAL_COLORS;
+
+      const upwardFan = Math.random() < 0.72;
+      const angle = upwardFan
+        ? -Math.PI * 0.95 + Math.random() * Math.PI * 0.9
+        : Math.random() * Math.PI * 2;
+      const speed = (isMobile ? 2.5 : 3.0) + Math.random() * (isMobile ? 5.6 : 7.0);
+      const size =
+        kind === "flower"
+          ? 7.0 + Math.random() * 5.8
+          : kind === "heart"
+            ? 6.5 + Math.random() * 5.6
+            : kind === "glitter"
+              ? 4.4 + Math.random() * 4.2
+              : 6.0 + Math.random() * 4.8;
+
       confettiParticles.push({
-        x,
-        y,
-        size: 6 + Math.random() * 6,
+        kind: kind,
+        x: x + (Math.random() - 0.5) * 28,
+        y: y + (Math.random() - 0.5) * 18,
+        size: size,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3.2,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.16,
-        color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
-        life: 90 + Math.random() * 50,
+        vy: Math.sin(angle) * speed - (isMobile ? 2.8 : 3.4),
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.04 + Math.random() * 0.05,
+        rot: kind === "heart" ? (Math.random() - 0.5) * 0.65 : Math.random() * Math.PI * 2,
+        vRot: kind === "heart" ? (Math.random() - 0.5) * 0.04 : (Math.random() - 0.5) * 0.12,
+        twinkle: Math.random() * Math.PI * 2,
+        color: colorPool[Math.floor(Math.random() * colorPool.length)],
+        life: 105 + Math.random() * 65,
       });
     }
     startAmbientLoop();
+
+    if (!isWave && total >= 60) {
+      window.setTimeout(function () {
+        if (!prefersReduced && !document.hidden) {
+          spawnBurst(x, y, Math.round(total * 0.55), true);
+        }
+      }, 125);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -560,7 +619,7 @@
 
     document.addEventListener("pointerdown", function (e) {
       if (prefersReduced) return;
-      const target = e.target.closest(".btn-primary, .btn-secondary, .btn-outline");
+      const target = e.target.closest(".btn-primary, .btn-secondary, .btn-outline, .footer-monogram");
       if (!target) return;
       const rect = target.getBoundingClientRect();
       const ripple = document.createElement("span");

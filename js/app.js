@@ -28,8 +28,6 @@
     audioAvailable: false,
     audioMuted: false,
     countdownTimer: null,
-    easterTaps: 0,
-    easterTimer: null,
   };
 
   /* ------------------------------------------------------------------------
@@ -442,7 +440,10 @@
 
       // Footer
       renderMonogram("footerMonogramText");
-      setText("footerEasterHint", copy.footerEasterHint);
+      const easterBtn = document.getElementById("easterMonogramBtn");
+      if (easterBtn && copy.crestAria) {
+        easterBtn.setAttribute("aria-label", copy.crestAria);
+      }
       setText("footerHashtag", CFG.couple.hashtag);
       setText("complimentsHeading", copy.complimentsHeading);
       const compList = document.getElementById("complimentsList");
@@ -804,23 +805,21 @@
     const shareBtn = document.getElementById("shareBtn");
     if (shareBtn) shareBtn.addEventListener("click", shareInvitation);
 
-    // 5-Tap Monogram Easter Egg
+    // Interactive Crest Celebration Burst (Immediate Flower Blossoms & Hearts)
     const easterBtn = document.getElementById("easterMonogramBtn");
     if (easterBtn) {
       easterBtn.addEventListener("click", function () {
-        state.easterTaps += 1;
-        window.clearTimeout(state.easterTimer);
-        state.easterTimer = window.setTimeout(function () {
-          state.easterTaps = 0;
-        }, 2400);
+        vibrateSoft(28);
+        easterBtn.classList.remove("is-celebrating");
+        void easterBtn.offsetWidth;
+        easterBtn.classList.add("is-celebrating");
+        window.setTimeout(function () {
+          easterBtn.classList.remove("is-celebrating");
+        }, 650);
 
-        if (state.easterTaps >= 5) {
-          state.easterTaps = 0;
-          vibrateSoft(25);
-          const rect = easterBtn.getBoundingClientRect();
-          if (window.InviteFX) {
-            window.InviteFX.burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 46);
-          }
+        const rect = easterBtn.getBoundingClientRect();
+        if (window.InviteFX) {
+          window.InviteFX.burstPetals(rect.left + rect.width / 2, rect.top + rect.height / 2, 110);
         }
       });
     }
