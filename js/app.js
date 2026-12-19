@@ -420,7 +420,6 @@
       setText("coverBride", pickCouple("brideFirst"));
       setText("coverMeta", pick(CFG.event.dateDisplay) + "  •  " + pick(CFG.venue.cityShort));
       setText("openInviteLabel", copy.openInviteBtn);
-      setText("openInviteSub", copy.openInviteSub);
     } else {
       // Blessing & Parents
       setText("blessingQuote", copy.blessingQuote);

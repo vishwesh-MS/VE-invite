@@ -619,12 +619,6 @@ html[lang="ta"] .cover-names__weds {
   }
 }
 
-.cover-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  color: rgba(243, 232, 211, 0.78);
-}
-
 /* Pointer & Arrow Glide Animations */
 .btn-open-invite {
   box-shadow: 0 0 0 0 rgba(231, 202, 126, 0.45), var(--shadow-glow);
