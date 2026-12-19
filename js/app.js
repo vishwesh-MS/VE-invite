@@ -330,6 +330,7 @@
       setText("skipLoaderBtn", copy.skipLoader);
 
       // Cover
+      renderMonogram("coverSealMonogram");
       setText("coverEyebrow", copy.coverEyebrow);
       setText("coverBlessingSub", copy.coverBlessingSub || "");
       setText("coverTitleTop", copy.coverTitleTop || "");
@@ -342,12 +343,8 @@
       setText("coverGroomSub", state.lang === "en" ? CFG.couple.groomFirstTa || "" : CFG.couple.groomFirst || "");
       const wedsEl = document.getElementById("coverWeds");
       if (wedsEl) {
-        if (state.lang === "ta") {
-          wedsEl.innerHTML = "";
-          wedsEl.appendChild(createBondSvg("bond-mark--couple"));
-        } else {
-          wedsEl.textContent = copy.wedsWord;
-        }
+        wedsEl.innerHTML = "";
+        wedsEl.appendChild(createBondSvg("bond-mark--couple"));
       }
       setText("coverBride", pickCouple("brideFirst"));
       setText("coverBrideSub", state.lang === "en" ? CFG.couple.brideFirstTa || "" : CFG.couple.brideFirst || "");
