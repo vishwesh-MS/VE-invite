@@ -951,20 +951,27 @@ html[lang="ta"] .cover-names__weds {
 }
 
 /* ==========================================================================
-   3. BLESSING & BOTANICAL INVITATION CARD
+   3. BLESSING & MINIMAL EDITORIAL FOLIO CARD
    ========================================================================== */
 .blessing-eyebrow-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 0.7rem;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+  padding: 0.32rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(143, 109, 38, 0.28);
+  background: rgba(255, 252, 246, 0.72);
 }
 
-.blessing-eyebrow-line {
-  flex: 0 1 48px;
-  height: 1px;
-  background: rgba(117, 85, 23, 0.45);
+.blessing-eyebrow-gem {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: var(--color-gold);
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .blessing-heading {
@@ -973,103 +980,210 @@ html[lang="ta"] .cover-names__weds {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5.5vw, 2.75rem);
-  font-weight: 500;
+  font-size: clamp(2rem, 5.4vw, 2.85rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.15;
-  color: var(--color-ink);
+  color: var(--color-maroon);
 }
 
 .blessing-heading__script {
-  font-family: var(--font-script);
-  font-size: clamp(2.15rem, 6vw, 3.05rem);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2rem, 5.4vw, 2.85rem);
   color: var(--color-gold-aa-ivory);
 }
 
 html[lang="ta"] .blessing-heading__script {
   font-family: var(--font-tamil-display);
-  font-size: clamp(1.7rem, 4.8vw, 2.35rem);
+  font-style: normal;
+  font-size: clamp(1.75rem, 4.8vw, 2.4rem);
   font-weight: 600;
 }
 
 .blessing-sub {
-  margin: 0.45rem 0 2rem;
+  margin: 0.5rem 0 2.15rem;
   font-family: var(--font-tamil-body);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
   color: var(--color-ink-muted);
 }
 
 .blessing-card {
   position: relative;
-  padding: clamp(2rem, 5vw, 2.85rem) clamp(1.5rem, 5vw, 3.25rem);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(143, 109, 38, 0.25);
-  background: rgba(255, 255, 255, 0.78);
-  box-shadow: 0 16px 40px rgba(24, 16, 12, 0.08);
+  padding: clamp(2.1rem, 5vw, 3rem) clamp(1.35rem, 4.8vw, 3rem);
+  border-radius: 20px;
+  border: 1px solid rgba(143, 109, 38, 0.34);
+  background: linear-gradient(180deg, #fffdf9 0%, #fbf4e6 100%);
+  box-shadow:
+    0 20px 46px rgba(45, 7, 16, 0.09),
+    inset 0 0 0 8px rgba(251, 246, 236, 0.65),
+    inset 0 0 0 9px rgba(201, 162, 77, 0.24);
   overflow: hidden;
-  transition: transform 0.55s var(--ease-ceremony), border-color 0.35s ease;
+  transition: transform 0.55s var(--ease-ceremony), border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .blessing-card.is-card-hovered {
-  transition: transform 0.14s ease-out, border-color 0.35s ease;
-  border-color: rgba(201, 162, 77, 0.65);
+  transition: transform 0.14s ease-out, border-color 0.35s ease, box-shadow 0.35s ease;
+  border-color: rgba(201, 162, 77, 0.68);
+  box-shadow:
+    0 24px 54px rgba(45, 7, 16, 0.13),
+    inset 0 0 0 8px rgba(251, 246, 236, 0.72),
+    inset 0 0 0 9px rgba(201, 162, 77, 0.42);
 }
 
-.blessing-sprig {
-  position: absolute;
-  width: clamp(44px, 7vw, 60px);
-  height: auto;
-  pointer-events: none;
+.blessing-folio-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin: 0 auto 1.35rem;
+  max-width: 240px;
+  color: var(--color-gold-muted);
 }
 
-.blessing-sprig--tl {
-  top: 6px;
-  left: 6px;
-}
-
-.blessing-sprig--tr {
-  top: 6px;
-  right: 6px;
-  transform: scaleX(-1);
-}
-
-.blessing-sprig--bl {
-  bottom: 6px;
-  left: 6px;
-  transform: scaleY(-1);
-}
-
-.blessing-sprig--br {
-  bottom: 6px;
-  right: 6px;
-  transform: scale(-1, -1);
-}
-
-.blessing-card__divider {
-  width: 100%;
+.blessing-folio-crest__line {
+  flex: 1 1 0;
   height: 1px;
-  margin: 1.75rem 0 1.45rem;
-  background: linear-gradient(90deg, transparent, rgba(143, 109, 38, 0.32) 18%, rgba(143, 109, 38, 0.32) 82%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(143, 109, 38, 0.45));
+}
+
+.blessing-folio-crest__line:last-child {
+  background: linear-gradient(270deg, transparent, rgba(143, 109, 38, 0.45));
+}
+
+.blessing-folio-crest__svg {
+  width: 44px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.invite-sentence {
+  margin: 0 auto 1.65rem;
+  max-width: 540px;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--color-ink-muted);
+}
+
+.couple-full-heading {
+  position: relative;
+  margin: 0 auto 1.85rem;
+  padding: 1.35rem 1rem;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  border-top: 1px solid rgba(143, 109, 38, 0.28);
+  border-bottom: 1px solid rgba(143, 109, 38, 0.28);
+  background: linear-gradient(90deg, transparent, rgba(74, 14, 28, 0.035) 22%, rgba(74, 14, 28, 0.035) 78%, transparent);
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 4.1vw, 2.15rem);
+  font-weight: 600;
+  color: var(--color-maroon);
+}
+
+.couple-full-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.42rem;
+  row-gap: 0.1rem;
+}
+
+.couple-qual {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 2.1vw, 0.98rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+.couple-full-heading__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold-muted);
+  margin-block: 0.2rem;
 }
 
 .blessing-families {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.blessing-family {
+  padding: 0.95rem 1rem;
+  border-radius: 12px;
+  background: rgba(74, 14, 28, 0.03);
+  border: 1px solid rgba(143, 109, 38, 0.16);
+}
+
+.blessing-family-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 14px;
+}
+
+.blessing-family-sep::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(143, 109, 38, 0.34), transparent);
+}
+
+.blessing-family-sep__gem {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--color-gold);
+  box-shadow: 0 0 0 4px #fcf6ea;
 }
 
 @media (min-width: 640px) {
   .blessing-families {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+    grid-template-columns: 1fr 24px 1fr;
+    gap: 0.75rem;
+    align-items: stretch;
+  }
+
+  .blessing-family {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .blessing-family-sep {
+    height: 100%;
+    min-height: 64px;
+  }
+
+  .blessing-family-sep::before {
+    left: 50%;
+    right: auto;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, transparent, rgba(143, 109, 38, 0.38), transparent);
   }
 }
 
 .blessing-family__label {
-  margin: 0 0 0.3rem;
-  font-size: 0.72rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1082,50 +1196,6 @@ html[lang="ta"] .blessing-heading__script {
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--color-ink);
-}
-
-.invite-sentence {
-  margin: 0 auto 1.25rem;
-  max-width: 580px;
-  font-size: 1.02rem;
-  color: var(--color-ink-muted);
-}
-
-.couple-full-heading {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.24rem, 4.1vw, 2.1rem);
-  font-weight: 600;
-  color: var(--color-maroon);
-}
-
-.couple-full-line {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  column-gap: 0.4rem;
-  row-gap: 0.1rem;
-}
-
-.couple-qual {
-  font-family: var(--font-body);
-  font-size: clamp(0.76rem, 2.1vw, 1rem);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--color-ink-muted);
-}
-
-.couple-full-heading__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-gold-muted);
-  margin-block: 0.2rem;
 }
 
 .monogram-inline {
