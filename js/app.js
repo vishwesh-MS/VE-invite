@@ -170,6 +170,28 @@
     if (el) el.textContent = value;
   }
 
+  function renderParentNames(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = "";
+    const raw = String(value || "").trim();
+    const parts = raw.split(/\s+&\s+/);
+    if (parts.length === 2) {
+      const first = document.createElement("span");
+      first.className = "parent-person";
+      first.textContent = parts[0];
+
+      const second = document.createElement("span");
+      second.className = "parent-person";
+      second.textContent = "& " + parts[1];
+
+      el.appendChild(first);
+      el.appendChild(second);
+    } else {
+      el.textContent = raw;
+    }
+  }
+
   function createBondSvg(extraClass) {
     const svgNS = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNS, "svg");
@@ -367,9 +389,9 @@
       setText("brideFull", pickCouple("brideFull"));
       setText("brideQual", CFG.couple.brideQual || "");
       setText("groomFamilyLabel", copy.groomFamilyLabel);
-      setText("groomParents", pick(CFG.parents.groom));
+      renderParentNames("groomParents", pick(CFG.parents.groom));
       setText("brideFamilyLabel", copy.brideFamilyLabel);
-      setText("brideParents", pick(CFG.parents.bride));
+      renderParentNames("brideParents", pick(CFG.parents.bride));
 
       // Countdown labels
       setText("countdownEyebrow", copy.countdownEyebrow);

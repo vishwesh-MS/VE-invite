@@ -721,8 +721,8 @@ html[lang="ta"] .cover-names--script .cover-names__bride {
 
 .cover-meta-ribbon {
   margin: 0 auto 1.55rem;
-  padding: 0.55rem 1.15rem;
-  width: min(100%, 360px);
+  padding: 0.52rem 0.65rem;
+  width: min(100%, 380px);
   border-top: 1px solid rgba(231, 202, 126, 0.34);
   border-bottom: 1px solid rgba(231, 202, 126, 0.34);
   background: linear-gradient(90deg, transparent, rgba(231, 202, 126, 0.08) 25%, rgba(231, 202, 126, 0.08) 75%, transparent);
@@ -730,8 +730,8 @@ html[lang="ta"] .cover-names--script .cover-names__bride {
 
 .cover-meta {
   margin: 0;
-  font-size: clamp(0.84rem, 3.5vw, 0.96rem);
-  letter-spacing: 0.05em;
+  font-size: clamp(0.78rem, 3.2vw, 0.96rem);
+  letter-spacing: 0.04em;
   color: var(--color-gold-bright);
 }
 
@@ -1154,6 +1154,7 @@ html[lang="ta"] .blessing-heading__script {
   font-size: clamp(0.76rem, 2.1vw, 0.98rem);
   font-weight: 600;
   letter-spacing: 0.02em;
+  white-space: nowrap;
   color: var(--color-ink-muted);
 }
 
@@ -1245,10 +1246,25 @@ html[lang="ta"] .blessing-heading__script {
 
 .blessing-family__names {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.14rem;
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: clamp(0.98rem, 2.5vw, 1.14rem);
   font-weight: 600;
+  line-height: 1.35;
   color: var(--color-ink);
+}
+
+.parent-person {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+html[lang="ta"] .blessing-family__names {
+  font-family: var(--font-tamil-body);
+  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
 }
 
 .monogram-inline {
@@ -1514,7 +1530,11 @@ html[lang="ta"] .blessing-heading__script {
 }
 
 .detail-card {
-  padding: 1.5rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(1.25rem, 2.5vw, 1.55rem) clamp(1rem, 2.2vw, 1.4rem);
   border-radius: var(--radius-md);
   border: 1px solid rgba(143, 109, 38, 0.3);
   background: #FFFFFF;
@@ -1562,7 +1582,8 @@ html[lang="ta"] .blessing-heading__script {
 .detail-card__value {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.1rem, 2.1vw, 1.32rem);
+  line-height: 1.35;
   font-weight: 600;
   color: var(--color-maroon);
 }
