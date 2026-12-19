@@ -432,14 +432,14 @@
       setText("blessingSub", copy.blessingSub);
       setText("inviteSentence", formatTemplate(copy.inviteSentence, coupleVars));
       setText("groomFull", pickCouple("groomFull"));
-      setText("groomQual", CFG.couple.groomQual ? ", " + CFG.couple.groomQual : "");
+      setText("groomQual", CFG.couple.groomQual || "");
       const markEl = document.getElementById("coupleMark");
       if (markEl) {
         markEl.innerHTML = "";
         markEl.appendChild(createBondSvg("bond-mark--couple"));
       }
       setText("brideFull", pickCouple("brideFull"));
-      setText("brideQual", CFG.couple.brideQual ? ", " + CFG.couple.brideQual : "");
+      setText("brideQual", CFG.couple.brideQual || "");
       setText("groomFamilyLabel", copy.groomFamilyLabel);
       setText("groomParents", pick(CFG.parents.groom));
       setText("brideFamilyLabel", copy.brideFamilyLabel);

@@ -1180,7 +1180,8 @@ html[lang="ta"] .blessing-heading__script {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 0;
+  column-gap: 0.4rem;
+  row-gap: 0.1rem;
 }
 
 .couple-qual {
