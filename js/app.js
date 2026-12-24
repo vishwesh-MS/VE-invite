@@ -170,6 +170,33 @@
     if (el) el.textContent = value;
   }
 
+  function appendWithNumGlyphs(parent, text) {
+    const str = String(text || "");
+    const regex = /(\d+)/g;
+    let lastIndex = 0;
+    let match;
+    while ((match = regex.exec(str)) !== null) {
+      if (match.index > lastIndex) {
+        parent.appendChild(document.createTextNode(str.slice(lastIndex, match.index)));
+      }
+      const span = document.createElement("span");
+      span.className = "num-glyph";
+      span.textContent = match[0];
+      parent.appendChild(span);
+      lastIndex = regex.lastIndex;
+    }
+    if (lastIndex < str.length) {
+      parent.appendChild(document.createTextNode(str.slice(lastIndex)));
+    }
+  }
+
+  function setTextWithNums(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = "";
+    appendWithNumGlyphs(el, value);
+  }
+
   function renderParentNames(id, value) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -263,6 +290,7 @@
       "--font-display": f.display,
       "--font-script": f.script,
       "--font-body": f.body,
+      "--font-num": f.num,
       "--font-tamil-display": f.tamilDisplay,
       "--font-tamil-body": f.tamilBody,
       "--radius-sm": r.sm,
@@ -394,7 +422,7 @@
       renderParentNames("brideParents", pick(CFG.parents.bride));
 
       // Countdown labels
-      setText("countdownEyebrow", copy.countdownEyebrow);
+      setTextWithNums("countdownEyebrow", copy.countdownEyebrow);
       setText("countdownTitle", copy.countdownTitle);
       setText("cdDaysLabel", copy.countdownLabels.days);
       setText("cdHoursLabel", copy.countdownLabels.hours);
@@ -408,9 +436,9 @@
       setText("detailsTitle", copy.detailsTitle);
       renderCeremony();
       setText("detailDateLabel", copy.detailsDateLabel);
-      setText("detailDateValue", pick(CFG.event.dateDisplay));
+      setTextWithNums("detailDateValue", pick(CFG.event.dateDisplay));
       setText("detailTimeLabel", copy.detailsTimeLabel);
-      setText("detailTimeValue", pick(CFG.event.timeDisplay));
+      setTextWithNums("detailTimeValue", pick(CFG.event.timeDisplay));
       setText("detailVenueLabel", copy.detailsVenueLabel);
       setText("detailVenueValue", pick(CFG.venue.name) + ", " + pick(CFG.venue.cityShort));
 
@@ -427,9 +455,9 @@
       if (addrEl) {
         addrEl.innerHTML = "";
         const l1 = document.createElement("span");
-        l1.textContent = pick(CFG.venue.addressLine1);
+        appendWithNumGlyphs(l1, pick(CFG.venue.addressLine1));
         const l2 = document.createElement("span");
-        l2.textContent = pick(CFG.venue.cityLine);
+        appendWithNumGlyphs(l2, pick(CFG.venue.cityLine));
         addrEl.appendChild(l1);
         addrEl.appendChild(document.createElement("br"));
         addrEl.appendChild(l2);

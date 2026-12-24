@@ -21,6 +21,7 @@
   --font-display: 'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif;
   --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
   --font-body: 'Plus Jakarta Sans', 'Mukta Malar', system-ui, -apple-system, sans-serif;
+  --font-num: 'Cinzel', 'Plus Jakarta Sans', Georgia, serif;
   --font-tamil-display: 'Noto Serif Tamil', 'Cormorant Garamond', serif;
   --font-tamil-body: 'Mukta Malar', 'Noto Serif Tamil', system-ui, sans-serif;
 
@@ -935,10 +936,21 @@ html[lang="ta"] .cover-names--script .cover-names__bride {
   margin-bottom: 2.25rem;
 }
 
+.num-glyph {
+  font-family: var(--font-num);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 0.92em;
+  letter-spacing: 0.02em;
+}
+
+body[data-page="invitation"] .eyebrow {
+  font-size: 0.86rem;
+}
+
 .section-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.95rem, 5vw, 3rem);
+  font-size: clamp(2.15rem, 5.4vw, 3.3rem);
   font-weight: 600;
   line-height: 1.15;
   color: var(--color-ivory);
@@ -950,9 +962,9 @@ html[lang="ta"] .cover-names--script .cover-names__bride {
 
 .mini-quote {
   margin: 0 auto 1.25rem;
-  max-width: 540px;
+  max-width: 560px;
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: clamp(1.18rem, 2.6vw, 1.32rem);
   font-style: italic;
   color: var(--color-ink-muted);
 }
@@ -1033,9 +1045,9 @@ html[lang="ta"] .cover-names--script .cover-names__bride {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 0.42rem;
+  gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 5.4vw, 2.85rem);
+  font-size: clamp(2.2rem, 5.8vw, 3.15rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -1046,21 +1058,21 @@ html[lang="ta"] .cover-names--script .cover-names__bride {
   font-family: var(--font-script);
   font-style: normal;
   font-weight: 400;
-  font-size: clamp(2.2rem, 6vw, 3.1rem);
+  font-size: clamp(2.45rem, 6.5vw, 3.45rem);
   color: var(--color-gold-aa-ivory);
 }
 
 html[lang="ta"] .blessing-heading__script {
   font-family: var(--font-tamil-display);
   font-style: normal;
-  font-size: clamp(1.75rem, 4.8vw, 2.4rem);
+  font-size: clamp(1.95rem, 5.2vw, 2.65rem);
   font-weight: 600;
 }
 
 .blessing-sub {
   margin: 0.5rem 0 2.15rem;
   font-family: var(--font-tamil-body);
-  font-size: 0.95rem;
+  font-size: clamp(1rem, 2.4vw, 1.1rem);
   letter-spacing: 0.02em;
   color: var(--color-ink-muted);
 }
@@ -1116,8 +1128,8 @@ html[lang="ta"] .blessing-heading__script {
 
 .invite-sentence {
   margin: 0 auto 1.65rem;
-  max-width: 540px;
-  font-size: 1rem;
+  max-width: 560px;
+  font-size: clamp(1.06rem, 2.4vw, 1.16rem);
   line-height: 1.68;
   color: var(--color-ink-muted);
 }
@@ -1126,16 +1138,16 @@ html[lang="ta"] .blessing-heading__script {
   position: relative;
   margin: 0 auto 1.85rem;
   padding: 1.35rem 1rem;
-  max-width: 560px;
+  max-width: 580px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.22rem;
+  gap: 0.24rem;
   border-top: 1px solid rgba(143, 109, 38, 0.28);
   border-bottom: 1px solid rgba(143, 109, 38, 0.28);
   background: linear-gradient(90deg, transparent, rgba(74, 14, 28, 0.035) 22%, rgba(74, 14, 28, 0.035) 78%, transparent);
   font-family: var(--font-display);
-  font-size: clamp(1.28rem, 4.1vw, 2.15rem);
+  font-size: clamp(1.4rem, 4.3vw, 2.3rem);
   font-weight: 600;
   color: var(--color-maroon);
 }
@@ -1153,7 +1165,7 @@ html[lang="ta"] .blessing-heading__script {
 #brideFull {
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(1.85rem, 6vw, 2.75rem);
+  font-size: clamp(2.05rem, 6.5vw, 3.05rem);
   letter-spacing: 0.01em;
   line-height: 1.18;
 }
@@ -1161,13 +1173,13 @@ html[lang="ta"] .blessing-heading__script {
 html[lang="ta"] #groomFull,
 html[lang="ta"] #brideFull {
   font-family: var(--font-tamil-display);
-  font-size: clamp(1.35rem, 4.4vw, 2.05rem);
+  font-size: clamp(1.48rem, 4.7vw, 2.25rem);
   font-weight: 600;
 }
 
 .couple-qual {
   font-family: var(--font-body);
-  font-size: clamp(0.76rem, 2.1vw, 0.98rem);
+  font-size: clamp(0.84rem, 2.2vw, 1.06rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -1253,7 +1265,7 @@ html[lang="ta"] #brideFull {
 
 .blessing-family__label {
   margin: 0 0 0.35rem;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1267,7 +1279,7 @@ html[lang="ta"] #brideFull {
   align-items: center;
   gap: 0.14rem;
   font-family: var(--font-display);
-  font-size: clamp(0.98rem, 2.5vw, 1.14rem);
+  font-size: clamp(1.04rem, 2.6vw, 1.24rem);
   font-weight: 600;
   line-height: 1.35;
   color: var(--color-ink);
@@ -1280,7 +1292,7 @@ html[lang="ta"] #brideFull {
 
 html[lang="ta"] .blessing-family__names {
   font-family: var(--font-tamil-body);
-  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+  font-size: clamp(0.94rem, 2.5vw, 1.12rem);
 }
 
 .monogram-inline {
@@ -1421,18 +1433,18 @@ html[lang="ta"] .blessing-family__names {
 
 .countdown-value {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 6vw, 3.2rem);
+  font-family: var(--font-num);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(2.25rem, 6vw, 3.4rem);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.05;
   color: var(--color-gold-bright);
-  font-variant-numeric: tabular-nums;
 }
 
 .countdown-label {
   display: block;
-  margin-top: 0.45rem;
-  font-size: 0.78rem;
+  margin-top: 0.48rem;
+  font-size: 0.86rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-ivory-soft);
@@ -1587,8 +1599,8 @@ html[lang="ta"] .blessing-family__names {
 }
 
 .detail-card__label {
-  margin: 0 0 0.3rem;
-  font-size: 0.78rem;
+  margin: 0 0 0.35rem;
+  font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1598,7 +1610,7 @@ html[lang="ta"] .blessing-family__names {
 .detail-card__value {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.1vw, 1.32rem);
+  font-size: clamp(1.2rem, 2.3vw, 1.44rem);
   line-height: 1.35;
   font-weight: 600;
   color: var(--color-maroon);
@@ -1725,15 +1737,15 @@ html[lang="ta"] .blessing-family__names {
 }
 
 .venue-name {
-  margin: 1rem 0 0.4rem;
+  margin: 1rem 0 0.45rem;
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: clamp(1.68rem, 3.4vw, 1.92rem);
   color: var(--color-maroon);
 }
 
 .venue-address {
   font-style: normal;
-  font-size: 1.02rem;
+  font-size: clamp(1.08rem, 2.2vw, 1.16rem);
   color: var(--color-ink);
   margin-bottom: 1.5rem;
 }
@@ -1786,7 +1798,7 @@ html[lang="ta"] .blessing-family__names {
 .pull-quote__text {
   margin: 0 0 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 4.8vw, 2.75rem);
+  font-size: clamp(1.9rem, 5.2vw, 3.05rem);
   font-weight: 600;
   font-style: italic;
   line-height: 1.28;
@@ -2001,7 +2013,7 @@ html[lang="ta"] .blessing-family__names {
 .footer-hashtag {
   margin: 0 0 1.85rem;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.38rem, 3.2vw, 1.55rem);
   letter-spacing: 0.04em;
   color: var(--color-gold-bright);
 }
@@ -2017,7 +2029,7 @@ html[lang="ta"] .blessing-family__names {
 
 .compliments-heading {
   margin: 0 0 0.75rem;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2030,14 +2042,14 @@ html[lang="ta"] .blessing-family__names {
   list-style: none;
   display: grid;
   gap: 0.45rem;
-  font-size: 0.96rem;
+  font-size: 1.06rem;
   color: var(--color-ivory-soft);
 }
 
 .footer-closing {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.28rem;
   font-style: italic;
   color: var(--color-ivory);
 }

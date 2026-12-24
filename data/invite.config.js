@@ -41,6 +41,7 @@ window.INVITE = {
       display: "'Cormorant Garamond', 'Noto Serif Tamil', Georgia, serif",
       script: "'Great Vibes', 'Cormorant Garamond', cursive",
       body: "'Plus Jakarta Sans', 'Mukta Malar', system-ui, -apple-system, sans-serif",
+      num: "'Cinzel', 'Plus Jakarta Sans', Georgia, serif",
       tamilDisplay: "'Noto Serif Tamil', 'Cormorant Garamond', serif",
       tamilBody: "'Mukta Malar', 'Noto Serif Tamil', system-ui, sans-serif",
     },
